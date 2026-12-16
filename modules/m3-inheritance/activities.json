@@ -1,0 +1,432 @@
+[
+  {
+    "id": "m3-is-a",
+    "type": "multi-select",
+    "version": 1,
+    "title": "The is-a test",
+    "prompt": "Inheritance fits when the child **is a** kind of the parent. Which of these pairs should use inheritance? Select all that apply.",
+    "options": [
+      {
+        "id": "a",
+        "text": "`Car` and `Vehicle`",
+        "explanation": "A car is a vehicle."
+      },
+      {
+        "id": "b",
+        "text": "`Car` and `Engine`",
+        "explanation": "A car **has** an engine. That is composition (module 4)."
+      },
+      {
+        "id": "c",
+        "text": "`Manager` and `Employee`",
+        "explanation": "A manager is an employee."
+      },
+      {
+        "id": "d",
+        "text": "`Library` and `Book`",
+        "explanation": "A library has books."
+      },
+      {
+        "id": "e",
+        "text": "`Square` and `Shape`",
+        "explanation": "A square is a shape."
+      }
+    ],
+    "correct_options": [
+      "a",
+      "c",
+      "e"
+    ],
+    "hints": [
+      "Say it aloud: \"a ___ is a ___\". If it sounds wrong, try \"has a\"."
+    ]
+  },
+  {
+    "id": "m3-predict-override",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: inherit and override",
+    "prompt": "`Dog` overrides `speak`; `Fish` overrides nothing. What does this program print? Write each line as it appears.",
+    "language": "python",
+    "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def speak(self):\n        return \"...\"\n\n    def intro(self):\n        return f\"I am {self.name}: {self.speak()}\"\n\n\nclass Dog(Animal):\n    def speak(self):\n        return \"Woof\"\n\n\nclass Fish(Animal):\n    pass\n\n\nprint(Dog(\"Rex\").intro())\nprint(Fish(\"Nemo\").intro())",
+    "expected_output": "I am Rex: Woof\nI am Nemo: ...",
+    "hints": [
+      "Both inherit `__init__` and `intro` from `Animal`.",
+      "Inside `intro`, `self.speak()` looks the method up on the actual object, so a `Dog` finds its own `speak`."
+    ]
+  },
+  {
+    "id": "m3-fill-super",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Fill in: call the parent's __init__",
+    "prompt": "`Manager` adds `team_size` but lets `Employee` set up `name` and `salary`. Complete the class.",
+    "template": "class Employee:\n    def __init__(self, name, salary):\n        self.name = name\n        self.salary = salary\n\n\nclass Manager({{parent}}):\n    def __init__(self, name, salary, team_size):\n        {{sup}}().__init__(name, {{salary}})\n        self.team_size = team_size",
+    "blanks": [
+      {
+        "id": "parent",
+        "accepted": [
+          "Employee"
+        ],
+        "case_sensitive": true
+      },
+      {
+        "id": "sup",
+        "accepted": [
+          "super"
+        ],
+        "case_sensitive": true
+      },
+      {
+        "id": "salary",
+        "accepted": [
+          "salary"
+        ],
+        "case_sensitive": true
+      }
+    ],
+    "hints": [
+      "The parent class goes in brackets after the child's name.",
+      "`super()` gives you the parent's version of a method."
+    ]
+  },
+  {
+    "id": "m3-fix-super",
+    "type": "debugging",
+    "version": 1,
+    "title": "Debug: the missing parent setup",
+    "prompt": "`Manager(...).describe()` crashes with an `AttributeError`: the object has no `name`. Fix `Manager` so the program prints `Meena earns 90000 and leads 5`.",
+    "language": "python",
+    "starter_code": "class Employee:\n    def __init__(self, name, salary):\n        self.name = name\n        self.salary = salary\n\n    def describe(self):\n        return f\"{self.name} earns {self.salary}\"\n\n\nclass Manager(Employee):\n    def __init__(self, name, salary, team_size):\n        self.team_size = team_size\n\n    def describe(self):\n        return super().describe() + f\" and leads {self.team_size}\"\n\n\nprint(Manager(\"Meena\", 90000, 5).describe())\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Prints the full description",
+        "stdin": "",
+        "expected": {
+          "stdout": "Meena earns 90000 and leads 5"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "The manager has every attribute",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "m = Manager(\"Ravi\", 50000, 2)\nassert (m.name, m.salary, m.team_size) == (\"Ravi\", 50000, 2)"
+      }
+    ],
+    "hints": [
+      "Defining `__init__` in `Manager` replaces `Employee.__init__`, so `name` and `salary` are never set.",
+      "Call the parent first: `super().__init__(name, salary)`."
+    ]
+  },
+  {
+    "id": "m3-payroll",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Inheritance: a payroll",
+    "prompt": "`Employee` is written. Add two child classes:\n\n- `Manager(name, salary, bonus)`: calls `super().__init__`, stores `bonus`, and overrides `pay()` to return the parent's pay **plus** the bonus. Use `super().pay()`.\n- `Intern(name, stipend)`: calls `super().__init__(name, 0)`, stores `stipend`, and overrides `pay()` to return the stipend.\n\n`describe()` lives only in `Employee`, yet works for all three, because it calls `self.pay()`.\n\n```\nManager(\"Meena\", 80000, 5000).describe()  ->  \"Meena: 85000\"\nIntern(\"Ravi\", 12000).describe()          ->  \"Ravi: 12000\"\n```",
+    "language": "python",
+    "starter_code": "class Employee:\n    def __init__(self, name, salary):\n        self.name = name\n        self.salary = salary\n\n    def pay(self):\n        return self.salary\n\n    def describe(self):\n        return f\"{self.name}: {self.pay()}\"\n\n\n# class Manager(Employee): ...\n# class Intern(Employee): ...\n\n\nstaff = [Employee(\"Asha\", 60000), Manager(\"Meena\", 80000, 5000), Intern(\"Ravi\", 12000)]\nfor person in staff:\n    print(person.describe())\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The staff list",
+        "stdin": "",
+        "expected": {
+          "stdout": "Asha: 60000\nMeena: 85000\nRavi: 12000"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Inheritance is used",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "m = Manager(\"X\", 100, 10)\ni = Intern(\"Y\", 7)\nassert isinstance(m, Employee) and isinstance(i, Employee), \"both should inherit from Employee\"\nassert m.pay() == 110 and m.salary == 100 and m.bonus == 10\nassert i.pay() == 7 and i.salary == 0\nassert \"describe\" not in Manager.__dict__ and \"describe\" not in Intern.__dict__, \"describe should be inherited, not copied\"\nEmployee.pay = lambda self: self.salary * 2\nassert m.pay() == 210, \"Manager.pay should call super().pay(), not repeat the parent's code\""
+      }
+    ],
+    "hints": [
+      "`class Manager(Employee):` then `__init__(self, name, salary, bonus)` calling `super().__init__(name, salary)`.",
+      "`Manager.pay`: `return super().pay() + self.bonus`.",
+      "`Intern.__init__(self, name, stipend)`: `super().__init__(name, 0)`, then `self.stipend = stipend`."
+    ]
+  },
+  {
+    "id": "m3-predict-isinstance",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: isinstance and issubclass",
+    "prompt": "What does this program print? Write each line as it appears.",
+    "language": "python",
+    "code": "class Vehicle:\n    pass\n\n\nclass Car(Vehicle):\n    pass\n\n\nclass Bike(Vehicle):\n    pass\n\n\nc = Car()\nprint(isinstance(c, Car), isinstance(c, Vehicle), isinstance(c, Bike))\nprint(issubclass(Bike, Vehicle), issubclass(Vehicle, Car))\nprint(isinstance(c, object))",
+    "expected_output": "True True False\nTrue False\nTrue",
+    "hints": [
+      "A `Car` is also a `Vehicle`, but not a `Bike`.",
+      "Every class inherits from `object` in the end."
+    ]
+  },
+  {
+    "id": "m3-predict-chain",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: a chain of three",
+    "prompt": "Each `hello` adds its letter and then asks its parent. What does this program print? Write each line as it appears.",
+    "language": "python",
+    "code": "class A:\n    def hello(self):\n        return \"A\"\n\n\nclass B(A):\n    def hello(self):\n        return \"B\" + super().hello()\n\n\nclass C(B):\n    def hello(self):\n        return \"C\" + super().hello()\n\n\nprint(C().hello())\nprint([k.__name__ for k in C.__mro__])",
+    "expected_output": "CBA\n['C', 'B', 'A', 'object']",
+    "hints": [
+      "`C.hello` runs first and calls `B.hello`, which calls `A.hello`.",
+      "`__mro__` lists the classes Python searches, in order, ending with `object`."
+    ]
+  },
+  {
+    "id": "m3-order-mro",
+    "type": "ordering",
+    "version": 1,
+    "title": "Order: the diamond's MRO",
+    "prompt": "`B` and `C` both inherit from `A`, and `class D(B, C)`. Put the classes in the order Python searches them for a method on a `D` object: its MRO.",
+    "items": [
+      {
+        "id": "i4",
+        "text": "A"
+      },
+      {
+        "id": "i3",
+        "text": "C"
+      },
+      {
+        "id": "i5",
+        "text": "object"
+      },
+      {
+        "id": "i2",
+        "text": "B"
+      },
+      {
+        "id": "i1",
+        "text": "D"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5"
+    ],
+    "hints": [
+      "Start with the class itself, then its parents from left to right.",
+      "A shared parent comes only after every child of it has been searched."
+    ]
+  },
+  {
+    "id": "m3-predict-diamond",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: super() in a diamond",
+    "prompt": "This is the diamond from the last level. Every `greet` adds its letter and calls `super()`. What does the program print?",
+    "language": "python",
+    "code": "class A:\n    def greet(self):\n        return [\"A\"]\n\n\nclass B(A):\n    def greet(self):\n        return [\"B\"] + super().greet()\n\n\nclass C(A):\n    def greet(self):\n        return [\"C\"] + super().greet()\n\n\nclass D(B, C):\n    def greet(self):\n        return [\"D\"] + super().greet()\n\n\nprint(D().greet())",
+    "expected_output": "['D', 'B', 'C', 'A']",
+    "hints": [
+      "`super()` does not mean \"my parent\". It means \"the next class in the object's MRO\".",
+      "The MRO is D, B, C, A. So `super()` inside `B` goes to `C`, not to `A`."
+    ]
+  },
+  {
+    "id": "m3-mixin",
+    "type": "code-editor",
+    "version": 1,
+    "title": "A mixin: DescribeMixin",
+    "prompt": "A **mixin** is a small class that adds one ability to any class that lists it as a parent. Write `DescribeMixin` with one method, `describe()`, which returns the class name and every attribute from `vars(self)`:\n\n```\nPoint(2, 3).describe()             ->  \"Point(x=2, y=3)\"\nStudent(\"Asha\", 91).describe()     ->  \"Student(name='Asha', marks=91)\"\n```\n\nUse `repr()` for each value, so text gets quotes. Then make `Point` and `Student` use the mixin. `Student` also inherits from `Person`, which is written.",
+    "language": "python",
+    "starter_code": "class DescribeMixin:\n    def describe(self):\n        # type(self).__name__ and vars(self)\n        return \"\"\n\n\nclass Person:\n    def __init__(self, name):\n        self.name = name\n\n\nclass Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n\nclass Student(Person):\n    def __init__(self, name, marks):\n        super().__init__(name)\n        self.marks = marks\n\n\nprint(Point(2, 3).describe())\nprint(Student(\"Asha\", 91).describe())\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The two examples",
+        "stdin": "",
+        "expected": {
+          "stdout": "Point(x=2, y=3)\nStudent(name='Asha', marks=91)"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "The mixin works anywhere",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert issubclass(Point, DescribeMixin) and issubclass(Student, DescribeMixin), \"list DescribeMixin as a parent\"\nassert issubclass(Student, Person)\nclass Empty(DescribeMixin):\n    pass\nassert Empty().describe() == \"Empty()\"\nclass Box(DescribeMixin):\n    def __init__(self):\n        self.items = [1, 2]\n        self.label = \"toys\"\nassert Box().describe() == \"Box(items=[1, 2], label='toys')\""
+      }
+    ],
+    "hints": [
+      "`parts = [f\"{key}={value!r}\" for key, value in vars(self).items()]`.",
+      "Then `return f\"{type(self).__name__}({', '.join(parts)})\"`.",
+      "Add the mixin first: `class Point(DescribeMixin):` and `class Student(DescribeMixin, Person):`."
+    ]
+  },
+  {
+    "id": "m3-library-step3",
+    "type": "project-step",
+    "version": 1,
+    "title": "Campus Library, step 3: e-books",
+    "prompt": "The library now lends e-books too. An e-book **is a** book, but it never runs out. In the new `ebook.py`, write `EBook(Book)`:\n\n1. `__init__(self, title, author, size_mb)` calls `super().__init__(title, author, copies=1)` and stores `size_mb`.\n2. Override `borrow()` so it always returns `True` without changing the copies.\n3. Override `give_back()` to do nothing.\n4. Override `describe()` to return text like `Python Tricks by Dan Bader (e-book, 5 MB)`.\n\n**Replace `main.py`** with:\n\n```python\nfrom book import Book\nfrom ebook import EBook\nfrom member import Member\n\nfluent = Book(\"Fluent Python\", \"Luciano Ramalho\", 2)\nprint(fluent.describe())\nfluent.borrow()\nprint(fluent.describe())\n\nasha = Member(\"Asha\", 2)\nprint(asha.name, \"can borrow\", asha.max_books, \"books\")\nboring = Book.from_line(\"Automate the Boring Stuff;Al Sweigart;1\")\nprint(boring.describe())\n\ntricks = EBook(\"Python Tricks\", \"Dan Bader\", 5)\ntricks.borrow()\ntricks.borrow()\nprint(tricks.describe())\nprint(isinstance(tricks, Book))\n```\n\nThe last two lines it prints should be:\n\n```text\nPython Tricks by Dan Bader (e-book, 5 MB)\nTrue\n```",
+    "learn": "A child class names its parent in brackets and gets everything the parent has. It can **override** a method by defining one with the same name, and call the parent's version with `super()`:\n\n```python\nclass Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def speak(self):\n        return \"...\"\n\n\nclass Dog(Animal):\n    def speak(self):\n        return self.name + \" says woof\"\n\n\nprint(Dog(\"Rex\").speak())\n```",
+    "project": "campus-library",
+    "step": 3,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "main.py prints six lines",
+        "stdin": "",
+        "expected": {
+          "stdout": "Fluent Python by Luciano Ramalho (2 available)\nFluent Python by Luciano Ramalho (1 available)\nAsha can borrow 2 books\nAutomate the Boring Stuff by Al Sweigart (1 available)\nPython Tricks by Dan Bader (e-book, 5 MB)\nTrue"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "EBook is a Book that never runs out",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from book import Book\nfrom ebook import EBook\nassert issubclass(EBook, Book), \"EBook should inherit from Book\"\ne = EBook(\"X\", \"Y\", 3)\nassert \"_copies\" in vars(e), \"call super().__init__ so Book sets up its attributes\"\nassert all(e.borrow() for _ in range(5)), \"an e-book can always be borrowed\"\nassert e.available == 1, \"borrowing an e-book should not use up copies\"\ne.give_back()\nassert e.available == 1\nassert e.size_mb == 3\nassert e.describe() == \"X by Y (e-book, 3 MB)\""
+      },
+      {
+        "id": "t3",
+        "name": "Book is unchanged",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from book import Book\nb = Book(\"A\", \"B\", 1)\nassert b.borrow() is True and b.borrow() is False, \"overriding in EBook must not change Book\""
+      }
+    ],
+    "hints": [
+      "Start `__init__` with `super().__init__(title, author, copies=1)`, then `self.size_mb = size_mb`.",
+      "`def borrow(self): return True` is all the override needs. `give_back` can just say `pass`."
+    ],
+    "files": {
+      "ebook.py": "from book import Book\n\n\nclass EBook(Book):\n    def __init__(self, title, author, size_mb):\n        # let Book set up title, author and copies, then store size_mb\n        pass\n\n    # override borrow, give_back and describe\n"
+    }
+  },
+  {
+    "id": "m3-unique-list",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Going further: inherit from a built-in",
+    "prompt": "Built-in types are classes too. Write `UniqueList(list)`: a list that ignores values it already holds.\n\n- Override `append(value)`: add the value only if it is not already there, using `super().append(value)`.\n- Override `extend(values)`: append each value the same way.\n\nEverything else, such as `len`, indexing, `sort` and `in`, is inherited from `list`.\n\n```\ntags = UniqueList()\ntags.append(\"python\")\ntags.append(\"oop\")\ntags.append(\"python\")\ntags.extend([\"oop\", \"classes\"])\ntags  ->  ['python', 'oop', 'classes']\n```",
+    "language": "python",
+    "starter_code": "class UniqueList(list):\n    # override append and extend\n    pass\n\n\ntags = UniqueList()\ntags.append(\"python\")\ntags.append(\"oop\")\ntags.append(\"python\")\ntags.extend([\"oop\", \"classes\"])\nprint(tags)\nprint(len(tags))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The example",
+        "stdin": "",
+        "expected": {
+          "stdout": "['python', 'oop', 'classes']\n3"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Still a real list",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "u = UniqueList()\nassert isinstance(u, list)\nfor v in [3, 1, 3, 2, 1]:\n    u.append(v)\nassert u == [3, 1, 2]\nu.sort()\nassert u == [1, 2, 3] and u[0] == 1 and 2 in u, \"inherited list methods should still work\"\nu.extend([3, 4, 4])\nassert u == [1, 2, 3, 4]"
+      }
+    ],
+    "hints": [
+      "`def append(self, value):` then `if value not in self: super().append(value)`.",
+      "`extend` can loop: `for value in values: self.append(value)`, which reuses your new `append`."
+    ]
+  },
+  {
+    "id": "m3-check-override",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Checkpoint: overriding",
+    "prompt": "What does it mean for a child class to **override** a method?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It defines a method with the same name as one in its parent, so its own version runs for its objects",
+        "explanation": "Right. The parent's version still exists and can be reached with `super()`."
+      },
+      {
+        "id": "b",
+        "text": "It deletes the method from the parent class",
+        "explanation": "The parent is untouched."
+      },
+      {
+        "id": "c",
+        "text": "It calls the parent's method twice"
+      },
+      {
+        "id": "d",
+        "text": "It makes the method private"
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m3-check-super",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Checkpoint: what super() finds",
+    "prompt": "In `class D(B, C)`, where `B` and `C` both inherit from `A`, `B.greet` calls `super().greet()`. Called on a `D` object, which `greet` runs next?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`C.greet`, the next class in D's MRO",
+        "explanation": "Right. `super()` follows the object's MRO: D, B, C, A."
+      },
+      {
+        "id": "b",
+        "text": "`A.greet`, B's parent",
+        "explanation": "Only for a plain `B` object. On a `D` object the MRO puts C between B and A."
+      },
+      {
+        "id": "c",
+        "text": "`D.greet`",
+        "explanation": "D comes before B in the MRO, not after."
+      },
+      {
+        "id": "d",
+        "text": "`object.greet`",
+        "explanation": "`object` has no `greet`."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m3-check-lookup",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Checkpoint: where is it found?",
+    "prompt": "What does this program print? Write each line as it appears.",
+    "language": "python",
+    "code": "class Base:\n    kind = \"base\"\n\n    def who(self):\n        return \"Base.who\"\n\n\nclass Child(Base):\n    kind = \"child\"\n\n\nclass GrandChild(Child):\n    def who(self):\n        return \"GrandChild.who\"\n\n\ng = GrandChild()\nprint(g.kind)\nprint(g.who())\nprint(Child().who())",
+    "expected_output": "child\nGrandChild.who\nBase.who",
+    "hints": [
+      "Python searches GrandChild, then Child, then Base, and stops at the first match."
+    ]
+  }
+]

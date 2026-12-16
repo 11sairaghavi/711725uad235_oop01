@@ -1,0 +1,88 @@
+{
+  "description": "A traffic light Enum cycling with next(). RED lasts 30 seconds and leads to GREEN, which lasts 25 and leads to AMBER, which lasts 5 and leads back to RED.",
+  "structures": [
+    {
+      "id": "light",
+      "kind": "array",
+      "label": "list(Light)"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "light = Light.RED: 30 seconds.",
+      "state": {
+        "light": {
+          "kind": "array",
+          "items": [
+            "RED",
+            "GREEN",
+            "AMBER"
+          ],
+          "pointers": {
+            "current": 0
+          }
+        }
+      },
+      "highlight": [
+        "light/0"
+      ]
+    },
+    {
+      "caption": "light = light.next(): GREEN, 25 seconds.",
+      "state": {
+        "light": {
+          "kind": "array",
+          "items": [
+            "RED",
+            "GREEN",
+            "AMBER"
+          ],
+          "pointers": {
+            "current": 1
+          }
+        }
+      },
+      "highlight": [
+        "light/1"
+      ]
+    },
+    {
+      "caption": "light.next(): AMBER, 5 seconds.",
+      "state": {
+        "light": {
+          "kind": "array",
+          "items": [
+            "RED",
+            "GREEN",
+            "AMBER"
+          ],
+          "pointers": {
+            "current": 2
+          }
+        }
+      },
+      "highlight": [
+        "light/2"
+      ]
+    },
+    {
+      "caption": "light.next(): the index wraps round with % 3, back to RED.",
+      "state": {
+        "light": {
+          "kind": "array",
+          "items": [
+            "RED",
+            "GREEN",
+            "AMBER"
+          ],
+          "pointers": {
+            "current": 0
+          }
+        }
+      },
+      "highlight": [
+        "light/0"
+      ]
+    }
+  ]
+}

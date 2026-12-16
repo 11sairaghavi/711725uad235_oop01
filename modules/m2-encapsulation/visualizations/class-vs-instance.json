@@ -1,0 +1,223 @@
+{
+  "description": "Attribute lookup with a class attribute. school is stored once, on the class. Reading a.school finds nothing on the object a, so Python looks on the class. Assigning a.school = 'Other' creates a new attribute on a only, which hides the class value for a but not for b.",
+  "structures": [
+    {
+      "id": "cls",
+      "kind": "hash-map",
+      "label": "class Student"
+    },
+    {
+      "id": "a",
+      "kind": "hash-map",
+      "label": "object a"
+    },
+    {
+      "id": "b",
+      "kind": "hash-map",
+      "label": "object b"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "The class holds school and count. Each object holds only its own name.",
+      "state": {
+        "cls": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "school",
+              "value": "KG College"
+            },
+            {
+              "key": "count",
+              "value": 2
+            }
+          ]
+        },
+        "a": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "name",
+              "value": "Asha"
+            }
+          ]
+        },
+        "b": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "name",
+              "value": "Ravi"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": "Read a.school: not on a...",
+      "state": {
+        "cls": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "school",
+              "value": "KG College"
+            },
+            {
+              "key": "count",
+              "value": 2
+            }
+          ]
+        },
+        "a": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "name",
+              "value": "Asha"
+            }
+          ]
+        },
+        "b": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "name",
+              "value": "Ravi"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "a/name"
+      ]
+    },
+    {
+      "caption": "...so Python looks on the class and finds \"KG College\". b.school finds the same value.",
+      "state": {
+        "cls": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "school",
+              "value": "KG College"
+            },
+            {
+              "key": "count",
+              "value": 2
+            }
+          ]
+        },
+        "a": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "name",
+              "value": "Asha"
+            }
+          ]
+        },
+        "b": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "name",
+              "value": "Ravi"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "cls/school"
+      ]
+    },
+    {
+      "caption": "a.school = \"Other\" adds school to the object a. The class is unchanged.",
+      "state": {
+        "cls": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "school",
+              "value": "KG College"
+            },
+            {
+              "key": "count",
+              "value": 2
+            }
+          ]
+        },
+        "a": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "name",
+              "value": "Asha"
+            },
+            {
+              "key": "school",
+              "value": "Other"
+            }
+          ]
+        },
+        "b": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "name",
+              "value": "Ravi"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "a/school"
+      ]
+    },
+    {
+      "caption": "Now a.school finds \"Other\" on a first. b.school and Student.school still give \"KG College\".",
+      "state": {
+        "cls": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "school",
+              "value": "KG College"
+            },
+            {
+              "key": "count",
+              "value": 2
+            }
+          ]
+        },
+        "a": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "name",
+              "value": "Asha"
+            },
+            {
+              "key": "school",
+              "value": "Other"
+            }
+          ]
+        },
+        "b": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "name",
+              "value": "Ravi"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "a/school",
+        "cls/school"
+      ]
+    }
+  ]
+}

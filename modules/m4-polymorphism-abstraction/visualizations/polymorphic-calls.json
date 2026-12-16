@@ -1,0 +1,286 @@
+{
+  "description": "One loop calls shape.area() on three objects. For the circle, Python runs Circle.area and gets 3.14. For the square it runs Square.area and gets 4. For the triangle it runs Triangle.area and gets 6.0. The loop never checks the class; each object brings its own method. The total is 13.14.",
+  "structures": [
+    {
+      "id": "shapes",
+      "kind": "array",
+      "label": "shapes"
+    },
+    {
+      "id": "g",
+      "kind": "graph",
+      "label": "Classes (arrows point to the parent)"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "for shape in shapes: total += shape.area()",
+      "state": {
+        "shapes": {
+          "kind": "array",
+          "items": [
+            "Circle(1)",
+            "Square(2)",
+            "Triangle(4, 3)"
+          ]
+        },
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Shape",
+              "label": "Shape (abstract): area()"
+            },
+            {
+              "id": "Circle",
+              "label": "Circle: area()"
+            },
+            {
+              "id": "Square",
+              "label": "Square: area()"
+            },
+            {
+              "id": "Triangle",
+              "label": "Triangle: area()"
+            }
+          ],
+          "edges": [
+            {
+              "from": "Circle",
+              "to": "Shape"
+            },
+            {
+              "from": "Square",
+              "to": "Shape"
+            },
+            {
+              "from": "Triangle",
+              "to": "Shape"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": "shape is a Circle, so area() runs Circle.area: 3.14. total = 3.14.",
+      "state": {
+        "shapes": {
+          "kind": "array",
+          "items": [
+            "Circle(1)",
+            "Square(2)",
+            "Triangle(4, 3)"
+          ],
+          "pointers": {
+            "i": 0
+          }
+        },
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Shape",
+              "label": "Shape (abstract): area()"
+            },
+            {
+              "id": "Circle",
+              "label": "Circle: area()"
+            },
+            {
+              "id": "Square",
+              "label": "Square: area()"
+            },
+            {
+              "id": "Triangle",
+              "label": "Triangle: area()"
+            }
+          ],
+          "edges": [
+            {
+              "from": "Circle",
+              "to": "Shape"
+            },
+            {
+              "from": "Square",
+              "to": "Shape"
+            },
+            {
+              "from": "Triangle",
+              "to": "Shape"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "shapes/0",
+        "g/Circle"
+      ]
+    },
+    {
+      "caption": "shape is a Square, so the same line runs Square.area: 4. total = 7.14.",
+      "state": {
+        "shapes": {
+          "kind": "array",
+          "items": [
+            "Circle(1)",
+            "Square(2)",
+            "Triangle(4, 3)"
+          ],
+          "pointers": {
+            "i": 1
+          }
+        },
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Shape",
+              "label": "Shape (abstract): area()"
+            },
+            {
+              "id": "Circle",
+              "label": "Circle: area()"
+            },
+            {
+              "id": "Square",
+              "label": "Square: area()"
+            },
+            {
+              "id": "Triangle",
+              "label": "Triangle: area()"
+            }
+          ],
+          "edges": [
+            {
+              "from": "Circle",
+              "to": "Shape"
+            },
+            {
+              "from": "Square",
+              "to": "Shape"
+            },
+            {
+              "from": "Triangle",
+              "to": "Shape"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "shapes/1",
+        "g/Square"
+      ]
+    },
+    {
+      "caption": "shape is a Triangle: Triangle.area gives 6.0. total = 13.14.",
+      "state": {
+        "shapes": {
+          "kind": "array",
+          "items": [
+            "Circle(1)",
+            "Square(2)",
+            "Triangle(4, 3)"
+          ],
+          "pointers": {
+            "i": 2
+          }
+        },
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Shape",
+              "label": "Shape (abstract): area()"
+            },
+            {
+              "id": "Circle",
+              "label": "Circle: area()"
+            },
+            {
+              "id": "Square",
+              "label": "Square: area()"
+            },
+            {
+              "id": "Triangle",
+              "label": "Triangle: area()"
+            }
+          ],
+          "edges": [
+            {
+              "from": "Circle",
+              "to": "Shape"
+            },
+            {
+              "from": "Square",
+              "to": "Shape"
+            },
+            {
+              "from": "Triangle",
+              "to": "Shape"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "shapes/2",
+        "g/Triangle"
+      ]
+    },
+    {
+      "caption": "Adding a Hexagon class later needs no change to the loop at all: that is the point of polymorphism.",
+      "state": {
+        "shapes": {
+          "kind": "array",
+          "items": [
+            "Circle(1)",
+            "Square(2)",
+            "Triangle(4, 3)"
+          ]
+        },
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Shape",
+              "label": "Shape (abstract): area()"
+            },
+            {
+              "id": "Circle",
+              "label": "Circle: area()"
+            },
+            {
+              "id": "Square",
+              "label": "Square: area()"
+            },
+            {
+              "id": "Triangle",
+              "label": "Triangle: area()"
+            }
+          ],
+          "edges": [
+            {
+              "from": "Circle",
+              "to": "Shape"
+            },
+            {
+              "from": "Square",
+              "to": "Shape"
+            },
+            {
+              "from": "Triangle",
+              "to": "Shape"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "g/Shape"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "description": "How for n in Countdown(3) works. The loop calls iter() once, which returns the Countdown object itself. Then it calls next() again and again: 3, 2 and 1 come out, and current drops each time. The fourth next() raises StopIteration, which ends the loop quietly.",
+  "structures": [
+    {
+      "id": "calls",
+      "kind": "stack",
+      "label": "What the for loop calls"
+    },
+    {
+      "id": "obj",
+      "kind": "hash-map",
+      "label": "Countdown object"
+    },
+    {
+      "id": "out",
+      "kind": "array",
+      "label": "values the loop received"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "for n in Countdown(3): first, iter(countdown) calls __iter__, which returns the object itself.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "__iter__()"
+          ]
+        },
+        "obj": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "current",
+              "value": 3
+            }
+          ]
+        },
+        "out": {
+          "kind": "array",
+          "items": []
+        }
+      },
+      "highlight": [
+        "calls/0"
+      ]
+    },
+    {
+      "caption": "next() calls __next__: returns 3, current becomes 2. The loop body runs with n = 3.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "__next__()"
+          ]
+        },
+        "obj": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "current",
+              "value": 2
+            }
+          ]
+        },
+        "out": {
+          "kind": "array",
+          "items": [
+            3
+          ]
+        }
+      },
+      "highlight": [
+        "obj/current",
+        "out/0"
+      ]
+    },
+    {
+      "caption": "next(): returns 2, current becomes 1.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "__next__()"
+          ]
+        },
+        "obj": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "current",
+              "value": 1
+            }
+          ]
+        },
+        "out": {
+          "kind": "array",
+          "items": [
+            3,
+            2
+          ]
+        }
+      },
+      "highlight": [
+        "obj/current",
+        "out/1"
+      ]
+    },
+    {
+      "caption": "next(): returns 1, current becomes 0.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "__next__()"
+          ]
+        },
+        "obj": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "current",
+              "value": 0
+            }
+          ]
+        },
+        "out": {
+          "kind": "array",
+          "items": [
+            3,
+            2,
+            1
+          ]
+        }
+      },
+      "highlight": [
+        "obj/current",
+        "out/2"
+      ]
+    },
+    {
+      "caption": "next(): current is 0, so __next__ raises StopIteration. The for loop catches it and simply ends.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "__next__() raises StopIteration"
+          ]
+        },
+        "obj": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "current",
+              "value": 0
+            }
+          ]
+        },
+        "out": {
+          "kind": "array",
+          "items": [
+            3,
+            2,
+            1
+          ]
+        }
+      },
+      "highlight": [
+        "calls/0"
+      ]
+    }
+  ]
+}

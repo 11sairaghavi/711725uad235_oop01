@@ -1,0 +1,140 @@
+{
+  "description": "Building a Manager with super().__init__. Manager.__init__ runs first and calls super().__init__(name, salary), which runs Employee.__init__ on the same object and sets name and salary. Back in Manager.__init__, team_size is added. One object ends up with all three attributes.",
+  "structures": [
+    {
+      "id": "calls",
+      "kind": "stack",
+      "label": "Call stack"
+    },
+    {
+      "id": "obj",
+      "kind": "hash-map",
+      "label": "the new Manager object"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Manager(\"Meena\", 90000, 5) creates an empty object and runs Manager.__init__.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "Manager.__init__(self, 'Meena', 90000, 5)"
+          ]
+        },
+        "obj": {
+          "kind": "hash-map",
+          "entries": []
+        }
+      },
+      "highlight": [
+        "calls/0"
+      ]
+    },
+    {
+      "caption": "super().__init__(name, salary) runs Employee.__init__ on the same object.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "Manager.__init__(self, 'Meena', 90000, 5)",
+            "Employee.__init__(self, 'Meena', 90000)"
+          ]
+        },
+        "obj": {
+          "kind": "hash-map",
+          "entries": []
+        }
+      },
+      "highlight": [
+        "calls/1"
+      ]
+    },
+    {
+      "caption": "Employee.__init__ sets name and salary.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "Manager.__init__(self, 'Meena', 90000, 5)",
+            "Employee.__init__(self, 'Meena', 90000)"
+          ]
+        },
+        "obj": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "name",
+              "value": "Meena"
+            },
+            {
+              "key": "salary",
+              "value": 90000
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "obj/name",
+        "obj/salary"
+      ]
+    },
+    {
+      "caption": "It returns to Manager.__init__, which adds team_size.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "Manager.__init__(self, 'Meena', 90000, 5)"
+          ]
+        },
+        "obj": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "name",
+              "value": "Meena"
+            },
+            {
+              "key": "salary",
+              "value": 90000
+            },
+            {
+              "key": "team_size",
+              "value": 5
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "obj/team_size"
+      ]
+    },
+    {
+      "caption": "Done: one object with the parent's attributes and the child's. Without the super() call, name and salary would be missing.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": []
+        },
+        "obj": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "name",
+              "value": "Meena"
+            },
+            {
+              "key": "salary",
+              "value": 90000
+            },
+            {
+              "key": "team_size",
+              "value": 5
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

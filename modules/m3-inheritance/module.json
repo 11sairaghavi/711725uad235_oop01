@@ -1,0 +1,91 @@
+{
+  "id": "m3-inheritance",
+  "title": "Inheritance",
+  "description": "Reusing a class by inheriting from it: the is-a test, child classes, overriding and extending methods with super(), isinstance and issubclass, multi-level chains, multiple inheritance with the method resolution order, mixins, and subclassing built-in types.",
+  "order": 3,
+  "estimated_minutes": 75,
+  "xp_reward": 100,
+  "difficulty": "intermediate",
+  "learning_objectives": [
+    "Use the is-a test to decide when inheritance fits",
+    "Write a child class that overrides one method and extends another with super()",
+    "Call the parent's __init__ with super().__init__",
+    "Predict which method runs by following the method resolution order (MRO)",
+    "Explain how super() works in a diamond, and use a mixin",
+    "Subclass a built-in type such as list"
+  ],
+  "skills": [
+    "inheritance",
+    "mro-mixins"
+  ],
+  "prerequisites": [
+    "m2-encapsulation"
+  ],
+  "levels": [
+    {
+      "activity": "m3-is-a",
+      "learn": "learn/01-is-a.md",
+      "story": {
+        "title": "Not every book is paper",
+        "scenario": "The library has started lending e-books. They have a title and an author like any book, but they never run out. Copying the whole Book class for them would mean fixing every bug twice.",
+        "context": "Inheritance reuses a class when the new thing is a kind of the old one.",
+        "task": "Pick the pairs where inheritance fits."
+      }
+    },
+    {
+      "activity": "m3-predict-override",
+      "learn": "learn/02-child-classes.md"
+    },
+    {
+      "activity": "m3-fill-super",
+      "learn": "learn/03-super-init.md"
+    },
+    {
+      "activity": "m3-fix-super"
+    },
+    {
+      "activity": "m3-payroll",
+      "learn": "learn/04-extending-with-super.md"
+    },
+    {
+      "activity": "m3-predict-isinstance",
+      "learn": "learn/05-isinstance.md"
+    },
+    {
+      "activity": "m3-predict-chain",
+      "learn": "learn/06-mro.md"
+    },
+    {
+      "activity": "m3-order-mro"
+    },
+    {
+      "activity": "m3-predict-diamond"
+    },
+    {
+      "activity": "m3-mixin",
+      "learn": "learn/07-mixins.md"
+    },
+    {
+      "activity": "m3-library-step3",
+      "story": {
+        "title": "Campus Library: e-books",
+        "scenario": "Ms. Lakshmi bought 200 e-books. Each one is a Book in every way, except that any number of students can borrow it at once.",
+        "task": "Write EBook as a child of Book."
+      }
+    },
+    {
+      "activity": "m3-unique-list",
+      "learn": "learn/08-going-further-builtins.md"
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "m3-payroll",
+      "m3-mixin"
+    ]
+  }
+}

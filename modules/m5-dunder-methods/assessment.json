@@ -1,0 +1,41 @@
+{
+  "id": "m5-check",
+  "title": "Special methods checkpoint",
+  "description": "str and repr, operators, equality and the container protocol.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": null,
+  "shuffle_questions": true,
+  "questions": [
+    {
+      "activity_id": "m5-check-repr",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m5-check-notimpl",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m5-check-money",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m5-predict-str-repr",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m5-match-dunders",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m5-playlist",
+      "points": 30,
+      "required": true
+    }
+  ]
+}

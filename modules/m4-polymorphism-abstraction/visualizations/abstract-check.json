@@ -1,0 +1,114 @@
+{
+  "description": "Python checks abstract methods when an object is created. Shape() is refused because area is abstract. Blob(), a child that never wrote area, is refused too. Square() wrote area, so it is created, and it inherits describe from Shape.",
+  "structures": [
+    {
+      "id": "g",
+      "kind": "graph",
+      "label": "Shape and its children"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Shape(ABC) marks area with @abstractmethod. describe() is an ordinary method.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Shape",
+              "label": "Shape: area() abstract, describe()"
+            }
+          ],
+          "edges": []
+        }
+      },
+      "highlight": [
+        "g/Shape"
+      ]
+    },
+    {
+      "caption": "Shape(): refused with TypeError. An abstract class is a plan, not a thing.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Shape",
+              "label": "Shape: refused"
+            }
+          ],
+          "edges": []
+        }
+      },
+      "highlight": [
+        "g/Shape"
+      ]
+    },
+    {
+      "caption": "class Blob(Shape) writes no area. Blob(): refused too; it is still abstract.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Shape",
+              "label": "Shape: area() abstract, describe()"
+            },
+            {
+              "id": "Blob",
+              "label": "Blob: refused, no area()"
+            }
+          ],
+          "edges": [
+            {
+              "from": "Blob",
+              "to": "Shape"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "g/Blob"
+      ]
+    },
+    {
+      "caption": "class Square(Shape) writes area. Square(4): created, and describe() is inherited.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Shape",
+              "label": "Shape: area() abstract, describe()"
+            },
+            {
+              "id": "Blob",
+              "label": "Blob: refused, no area()"
+            },
+            {
+              "id": "Square",
+              "label": "Square: created"
+            }
+          ],
+          "edges": [
+            {
+              "from": "Blob",
+              "to": "Shape"
+            },
+            {
+              "from": "Square",
+              "to": "Shape"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "g/Square"
+      ]
+    }
+  ]
+}

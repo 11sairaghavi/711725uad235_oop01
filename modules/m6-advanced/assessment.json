@@ -1,0 +1,46 @@
+{
+  "id": "m6-quiz",
+  "title": "Final quiz",
+  "description": "Dataclasses, exceptions, the four pillars, and one program that uses them all.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": 20,
+  "shuffle_questions": true,
+  "questions": [
+    {
+      "activity_id": "m6-check-dataclass",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m6-check-except-order",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m6-check-pillars",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m6-check-final",
+      "points": 15,
+      "required": true
+    },
+    {
+      "activity_id": "m6-predict-enum",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m6-match-principles",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m6-bank-errors",
+      "points": 35,
+      "required": true
+    }
+  ]
+}

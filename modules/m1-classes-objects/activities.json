@@ -1,0 +1,490 @@
+[
+  {
+    "id": "m1-why-oop",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Why classes?",
+    "prompt": "A program keeps students in three separate lists: `names`, `marks` and `emails`, matched by position. What goes wrong as it grows, and what does a class fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The lists can drift out of step, and the functions that use them are scattered. A class keeps each student's data and the code that works on it together in one object.",
+        "explanation": "Right: an object bundles its data (attributes) with its behaviour (methods)."
+      },
+      {
+        "id": "b",
+        "text": "Lists are slower than classes.",
+        "explanation": "Speed is not the point; organisation is."
+      },
+      {
+        "id": "c",
+        "text": "Lists cannot hold text.",
+        "explanation": "Lists can hold anything."
+      },
+      {
+        "id": "d",
+        "text": "Nothing goes wrong; classes are only for very big programs.",
+        "explanation": "Even small programs read better when related data stays together."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m1-match-words",
+    "type": "matching",
+    "version": 1,
+    "title": "OOP words",
+    "prompt": "Match each word to its meaning.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "class"
+      },
+      {
+        "id": "l2",
+        "text": "object (instance)"
+      },
+      {
+        "id": "l3",
+        "text": "attribute"
+      },
+      {
+        "id": "l4",
+        "text": "method"
+      },
+      {
+        "id": "l5",
+        "text": "`__init__`"
+      }
+    ],
+    "right": [
+      {
+        "id": "r5",
+        "text": "the method that runs automatically when an object is created"
+      },
+      {
+        "id": "r3",
+        "text": "a value stored on an object, such as `asha.marks`"
+      },
+      {
+        "id": "r4",
+        "text": "a function defined in a class, called on an object"
+      },
+      {
+        "id": "r1",
+        "text": "a blueprint that describes what its objects hold and can do"
+      },
+      {
+        "id": "r2",
+        "text": "one thing built from a class, with its own data"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      },
+      {
+        "left": "l5",
+        "right": "r5"
+      }
+    ]
+  },
+  {
+    "id": "m1-predict-init",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: two students",
+    "prompt": "What does this program print? Write each line as it appears.",
+    "language": "python",
+    "code": "class Student:\n    def __init__(self, name, marks):\n        self.name = name\n        self.marks = marks\n\n\nasha = Student(\"Asha\", 91)\nravi = Student(\"Ravi\", 78)\nprint(asha.name, asha.marks)\nprint(ravi.name)\nasha.marks = 95\nprint(asha.marks, ravi.marks)",
+    "expected_output": "Asha 91\nRavi\n95 78",
+    "hints": [
+      "Each `Student(...)` call makes a separate object with its own `name` and `marks`.",
+      "Changing `asha.marks` does not touch `ravi`."
+    ]
+  },
+  {
+    "id": "m1-fill-init",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Fill in: write __init__",
+    "prompt": "Complete the class so that `Phone(\"Nokia\", 4999)` stores the brand and the price on the new object.",
+    "template": "class Phone:\n    def {{init}}({{me}}, brand, price):\n        self.brand = {{brand}}\n        self.price = price\n\n\np = Phone(\"Nokia\", 4999)\nprint(p.brand)",
+    "blanks": [
+      {
+        "id": "init",
+        "accepted": [
+          "__init__"
+        ],
+        "case_sensitive": true
+      },
+      {
+        "id": "me",
+        "accepted": [
+          "self"
+        ],
+        "case_sensitive": true
+      },
+      {
+        "id": "brand",
+        "accepted": [
+          "brand"
+        ],
+        "case_sensitive": true
+      }
+    ],
+    "hints": [
+      "The method that runs when an object is created has two underscores on each side.",
+      "Its first parameter is the new object itself, named by convention."
+    ]
+  },
+  {
+    "id": "m1-fix-self",
+    "type": "debugging",
+    "version": 1,
+    "title": "Debug: a method without self",
+    "prompt": "Calling `c.increment()` crashes with a `TypeError`. Fix the class so the program prints `2`.",
+    "language": "python",
+    "starter_code": "class Counter:\n    def __init__(self):\n        self.count = 0\n\n    def increment():\n        self.count += 1\n\n\nc = Counter()\nc.increment()\nc.increment()\nprint(c.count)\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Prints 2",
+        "stdin": "",
+        "expected": {
+          "stdout": "2"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Two counters stay separate",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "a, b = Counter(), Counter()\na.increment()\nassert a.count == 1 and b.count == 0"
+      }
+    ],
+    "hints": [
+      "`c.increment()` passes `c` in as the first argument. Does `increment` have a parameter to receive it?",
+      "Every method needs `self` as its first parameter: `def increment(self):`."
+    ]
+  },
+  {
+    "id": "m1-rectangle",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Write a class: Rectangle",
+    "prompt": "Write a class `Rectangle`:\n\n- `Rectangle(width, height)` stores both.\n- `area()` returns width × height.\n- `perimeter()` returns 2 × (width + height).\n- `is_square()` returns `True` when width equals height.\n\n```\nr = Rectangle(3, 4)\nr.area()        ->  12\nr.perimeter()   ->  14\nr.is_square()   ->  False\n```",
+    "language": "python",
+    "starter_code": "class Rectangle:\n    def __init__(self, width, height):\n        pass\n\n    # area, perimeter and is_square\n\n\nr = Rectangle(3, 4)\nprint(r.area())\nprint(r.perimeter())\nprint(r.is_square())\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The example",
+        "stdin": "",
+        "expected": {
+          "stdout": "12\n14\nFalse"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Other rectangles",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "s = Rectangle(5, 5)\nassert s.is_square() is True\nassert s.area() == 25 and s.perimeter() == 20\nassert Rectangle(2, 7).area() == 14\nassert (s.width, s.height) == (5, 5), \"store width and height on self\""
+      }
+    ],
+    "hints": [
+      "In `__init__`: `self.width = width` and `self.height = height`.",
+      "Each method takes `self` and returns a value: `return self.width * self.height`."
+    ]
+  },
+  {
+    "id": "m1-order-class",
+    "type": "ordering",
+    "version": 1,
+    "title": "Order: a class and its object",
+    "prompt": "Put the lines in order so the program defines `Dog`, creates one, and prints `Rex says woof`.",
+    "items": [
+      {
+        "id": "i3",
+        "text": "        self.name = name"
+      },
+      {
+        "id": "i4",
+        "text": "    def speak(self):"
+      },
+      {
+        "id": "i5",
+        "text": "        return self.name + \" says woof\""
+      },
+      {
+        "id": "i6",
+        "text": "rex = Dog(\"Rex\")"
+      },
+      {
+        "id": "i7",
+        "text": "print(rex.speak())"
+      },
+      {
+        "id": "i1",
+        "text": "class Dog:"
+      },
+      {
+        "id": "i2",
+        "text": "    def __init__(self, name):"
+      }
+    ],
+    "correct_order": [
+      "i1",
+      "i2",
+      "i3",
+      "i4",
+      "i5",
+      "i6",
+      "i7"
+    ],
+    "language": "python",
+    "hints": [
+      "The class must be defined before it is used.",
+      "`__init__` comes first inside the class by convention, then the other methods."
+    ]
+  },
+  {
+    "id": "m1-predict-alias",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: two names, one object",
+    "prompt": "What does this program print? Write each value on its own line.",
+    "language": "python",
+    "code": "class Wallet:\n    def __init__(self, money):\n        self.money = money\n\n\na = Wallet(100)\nb = a\nb.money = 50\nc = Wallet(50)\nprint(a.money)\nprint(a is b)\nprint(b is c)",
+    "expected_output": "50\nTrue\nFalse",
+    "hints": [
+      "`b = a` does not copy the wallet. It gives the same wallet a second name.",
+      "`c` is a new wallet that just happens to hold the same amount."
+    ]
+  },
+  {
+    "id": "m1-is-vs-eq",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "is or ==?",
+    "prompt": "`x = Wallet(50)` and `y = Wallet(50)`, where `Wallet` defines only `__init__`. What does `x == y` give?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`True`, because both hold 50",
+        "explanation": "Python does not compare attributes unless the class tells it how (module 5)."
+      },
+      {
+        "id": "b",
+        "text": "`False`, because without an `__eq__` method, `==` falls back to asking whether they are the same object",
+        "explanation": "Right. `x is y` is `False` too: they are two separate objects."
+      },
+      {
+        "id": "c",
+        "text": "An error",
+        "explanation": "`==` always works; it just needs a rule to compare by."
+      },
+      {
+        "id": "d",
+        "text": "`None`",
+        "explanation": "Comparisons give `True` or `False`."
+      }
+    ],
+    "correct_option": "b"
+  },
+  {
+    "id": "m1-bank-account",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Write a class: BankAccount",
+    "prompt": "Write a class `BankAccount`:\n\n- `BankAccount(owner, balance=0)` stores both.\n- `deposit(amount)` adds the amount.\n- `withdraw(amount)` takes the amount out and returns `True`, or returns `False` and changes nothing if the balance is too small.\n- `statement()` returns text like `Asha: 150`.\n\n```\nacc = BankAccount(\"Asha\")\nacc.deposit(200)\nacc.withdraw(50)     ->  True\nacc.withdraw(500)    ->  False\nacc.statement()      ->  \"Asha: 150\"\n```",
+    "language": "python",
+    "starter_code": "class BankAccount:\n    def __init__(self, owner, balance=0):\n        pass\n\n    # deposit, withdraw and statement\n\n\nacc = BankAccount(\"Asha\")\nacc.deposit(200)\nprint(acc.withdraw(50))\nprint(acc.withdraw(500))\nprint(acc.statement())\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The example",
+        "stdin": "",
+        "expected": {
+          "stdout": "True\nFalse\nAsha: 150"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "More accounts",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "b = BankAccount(\"Ravi\", 30)\nassert b.balance == 30\nassert b.withdraw(30) is True and b.balance == 0, \"withdrawing the whole balance is allowed\"\nassert b.withdraw(1) is False and b.balance == 0\nc = BankAccount(\"Meena\")\nassert c.balance == 0, \"balance should default to 0\"\nc.deposit(10)\nassert b.balance == 0, \"accounts must not share a balance\"\nassert c.statement() == \"Meena: 10\""
+      }
+    ],
+    "hints": [
+      "Store `self.owner` and `self.balance` in `__init__`.",
+      "In `withdraw`: `if amount > self.balance: return False`. Otherwise subtract and `return True`.",
+      "`statement` can return `f\"{self.owner}: {self.balance}\"`."
+    ]
+  },
+  {
+    "id": "m1-library-step1",
+    "type": "project-step",
+    "version": 1,
+    "title": "Campus Library, step 1: the Book class",
+    "prompt": "Start the **Campus Library** project. `main.py` is ready; it creates a book, borrows one copy and describes it twice. Write the `Book` class in `book.py`:\n\n1. `__init__(self, title, author, copies=1)` stores `title`, `author` and `copies` on the object.\n2. `borrow(self)`: if at least one copy is left, take one away and return `True`; otherwise return `False`.\n3. `give_back(self)` puts one copy back.\n4. `describe(self)` returns text like `Fluent Python by Luciano Ramalho (2 available)`.\n\nRunning `main.py` should print:\n\n```text\nFluent Python by Luciano Ramalho (2 available)\nFluent Python by Luciano Ramalho (1 available)\n```",
+    "learn": "A class is a blueprint; each `Book(...)` call builds one object from it. `__init__` runs once per object, and `self` is that object:\n\n```python\nclass Pen:\n    def __init__(self, colour):\n        self.colour = colour\n\n    def describe(self):\n        return f\"a {self.colour} pen\"\n\n\nprint(Pen(\"blue\").describe())\n```",
+    "project": "campus-library",
+    "step": 1,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "main.py prints both lines",
+        "stdin": "",
+        "expected": {
+          "stdout": "Fluent Python by Luciano Ramalho (2 available)\nFluent Python by Luciano Ramalho (1 available)"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Borrowing and giving back",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from book import Book\nb = Book(\"Dune\", \"Frank Herbert\")\nassert b.copies == 1, \"copies should default to 1\"\nassert b.borrow() is True\nassert b.borrow() is False, \"no copies are left, so borrow() should return False\"\nassert b.copies == 0, \"copies must not go below 0\"\nb.give_back()\nassert b.copies == 1\nassert b.describe() == \"Dune by Frank Herbert (1 available)\""
+      },
+      {
+        "id": "t3",
+        "name": "Each book is its own object",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from book import Book\na = Book(\"A\", \"X\", 3)\nc = Book(\"C\", \"Y\", 1)\na.borrow()\nassert a.copies == 2 and c.copies == 1, \"borrowing one book must not change another\""
+      }
+    ],
+    "hints": [
+      "Inside `__init__`, write `self.title = title`, and the same for `author` and `copies`.",
+      "In `borrow`: `if self.copies > 0:` take one away and `return True`. After the `if`, `return False`.",
+      "`describe` can return an f-string: `f\"{self.title} by {self.author} ({self.copies} available)\"`."
+    ],
+    "files": {
+      "main.py": "from book import Book\n\nfluent = Book(\"Fluent Python\", \"Luciano Ramalho\", 2)\nprint(fluent.describe())\nfluent.borrow()\nprint(fluent.describe())\n",
+      "book.py": "class Book:\n    # 1. __init__(self, title, author, copies=1): store all three on self\n    # 2. borrow(self): take one copy and return True, or return False if none are left\n    # 3. give_back(self): put one copy back\n    # 4. describe(self): return \"Title by Author (N available)\"\n    pass\n"
+    }
+  },
+  {
+    "id": "m1-predict-dict",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Going further: an object's attributes",
+    "prompt": "Every object keeps its attributes in a dictionary. What does this program print? Write each line as it appears.",
+    "language": "python",
+    "code": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n\np = Point(2, 3)\nprint(p.__dict__)\np.z = 10\nprint(vars(p))\nprint(type(p).__name__)",
+    "expected_output": "{'x': 2, 'y': 3}\n{'x': 2, 'y': 3, 'z': 10}\nPoint",
+    "hints": [
+      "`vars(p)` is the same dictionary as `p.__dict__`.",
+      "Assigning `p.z` adds a new key, even though `__init__` never mentioned `z`."
+    ]
+  },
+  {
+    "id": "m1-check-self",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Checkpoint: what is self?",
+    "prompt": "In `asha.describe()`, what is `self` inside `describe`?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The object `asha`",
+        "explanation": "Right: Python passes the object before the dot as the first argument."
+      },
+      {
+        "id": "b",
+        "text": "The class `Student`",
+        "explanation": "`self` is one object, not the class."
+      },
+      {
+        "id": "c",
+        "text": "A copy of `asha`",
+        "explanation": "No copy is made; it is the very same object."
+      },
+      {
+        "id": "d",
+        "text": "A special keyword that Python fills with `None`",
+        "explanation": "`self` is an ordinary parameter name, filled with the object."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m1-check-call",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Checkpoint: the same call",
+    "prompt": "Which call does exactly the same as `asha.describe()`?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`Student.describe(asha)`",
+        "explanation": "Right: calling through the class, you pass the object yourself."
+      },
+      {
+        "id": "b",
+        "text": "`describe(asha)`",
+        "explanation": "There is no free function called `describe`; it lives in the class."
+      },
+      {
+        "id": "c",
+        "text": "`Student.describe()`",
+        "explanation": "Then `self` would be missing: a `TypeError`."
+      },
+      {
+        "id": "d",
+        "text": "`asha.describe(asha)`",
+        "explanation": "That passes `asha` twice."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m1-check-objects",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Checkpoint: objects in a list",
+    "prompt": "What does this program print? Write each value on its own line.",
+    "language": "python",
+    "code": "class Ticket:\n    def __init__(self, number):\n        self.number = number\n\n\ntickets = []\nfor n in range(1, 4):\n    tickets.append(Ticket(n * 10))\nprint(len(tickets))\nprint(tickets[-1].number)\nfirst = tickets[0]\nfirst.number = 99\nprint(tickets[0].number)",
+    "expected_output": "3\n30\n99",
+    "hints": [
+      "The loop builds three separate objects: numbers 10, 20 and 30.",
+      "`first` is another name for the object in `tickets[0]`."
+    ]
+  }
+]

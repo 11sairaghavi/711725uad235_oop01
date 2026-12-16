@@ -1,0 +1,276 @@
+{
+  "description": "What print(v + w) really does. v + w becomes v.__add__(w), which builds a new Vector(4, 6) through __init__. print then asks the new vector for its text with __str__, which falls back to __repr__, giving 'Vector(4, 6)'. v and w are unchanged.",
+  "structures": [
+    {
+      "id": "calls",
+      "kind": "stack",
+      "label": "Call stack"
+    },
+    {
+      "id": "v",
+      "kind": "hash-map",
+      "label": "v"
+    },
+    {
+      "id": "w",
+      "kind": "hash-map",
+      "label": "w"
+    },
+    {
+      "id": "r",
+      "kind": "hash-map",
+      "label": "result"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "print(v + w): Python must work out v + w first.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "print(v + w)"
+          ]
+        },
+        "v": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "x",
+              "value": 1
+            },
+            {
+              "key": "y",
+              "value": 2
+            }
+          ]
+        },
+        "w": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "x",
+              "value": 3
+            },
+            {
+              "key": "y",
+              "value": 4
+            }
+          ]
+        },
+        "r": {
+          "kind": "hash-map",
+          "entries": []
+        }
+      }
+    },
+    {
+      "caption": "v + w becomes v.__add__(w): self is v, other is w.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "print(v + w)",
+            "Vector.__add__(self=v, other=w)"
+          ]
+        },
+        "v": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "x",
+              "value": 1
+            },
+            {
+              "key": "y",
+              "value": 2
+            }
+          ]
+        },
+        "w": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "x",
+              "value": 3
+            },
+            {
+              "key": "y",
+              "value": 4
+            }
+          ]
+        },
+        "r": {
+          "kind": "hash-map",
+          "entries": []
+        }
+      },
+      "highlight": [
+        "calls/1"
+      ]
+    },
+    {
+      "caption": "__add__ returns Vector(1 + 3, 2 + 4), so __init__ builds a NEW object.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "print(v + w)",
+            "Vector.__add__(self=v, other=w)",
+            "Vector.__init__(x=4, y=6)"
+          ]
+        },
+        "v": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "x",
+              "value": 1
+            },
+            {
+              "key": "y",
+              "value": 2
+            }
+          ]
+        },
+        "w": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "x",
+              "value": 3
+            },
+            {
+              "key": "y",
+              "value": 4
+            }
+          ]
+        },
+        "r": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "x",
+              "value": 4
+            },
+            {
+              "key": "y",
+              "value": 6
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "calls/2",
+        "r/x",
+        "r/y"
+      ]
+    },
+    {
+      "caption": "print needs text, so it calls str(result), which uses __repr__: \"Vector(4, 6)\".",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "print(v + w)",
+            "Vector.__repr__(self=result)"
+          ]
+        },
+        "v": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "x",
+              "value": 1
+            },
+            {
+              "key": "y",
+              "value": 2
+            }
+          ]
+        },
+        "w": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "x",
+              "value": 3
+            },
+            {
+              "key": "y",
+              "value": 4
+            }
+          ]
+        },
+        "r": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "x",
+              "value": 4
+            },
+            {
+              "key": "y",
+              "value": 6
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "calls/1"
+      ]
+    },
+    {
+      "caption": "Printed: Vector(4, 6). v and w were never changed.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": []
+        },
+        "v": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "x",
+              "value": 1
+            },
+            {
+              "key": "y",
+              "value": 2
+            }
+          ]
+        },
+        "w": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "x",
+              "value": 3
+            },
+            {
+              "key": "y",
+              "value": 4
+            }
+          ]
+        },
+        "r": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "x",
+              "value": 4
+            },
+            {
+              "key": "y",
+              "value": 6
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "v/x",
+        "w/x"
+      ]
+    }
+  ]
+}

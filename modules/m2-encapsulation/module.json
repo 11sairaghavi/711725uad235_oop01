@@ -1,0 +1,85 @@
+{
+  "id": "m2-encapsulation",
+  "title": "Attributes, encapsulation and properties",
+  "description": "Where data lives and who may change it: class attributes shared by every object, instance attributes owned by one, the underscore conventions and name mangling, properties with validating setters, and class and static methods.",
+  "order": 2,
+  "estimated_minutes": 70,
+  "xp_reward": 100,
+  "difficulty": "beginner",
+  "learning_objectives": [
+    "Tell class attributes from instance attributes, and predict which one a lookup finds",
+    "Avoid the shared mutable class attribute trap",
+    "Use `_name` and `__name` correctly, and explain name mangling",
+    "Write properties: read-only, computed, and with a validating setter",
+    "Write a class method as an alternative constructor, and a static method as a helper"
+  ],
+  "skills": [
+    "encapsulation",
+    "class-static-methods"
+  ],
+  "prerequisites": [
+    "m1-classes-objects"
+  ],
+  "levels": [
+    {
+      "activity": "m2-predict-class-attr",
+      "learn": "learn/01-class-attributes.md",
+      "story": {
+        "title": "Who may change the numbers?",
+        "scenario": "Last week a student's program set a library book's copies to -5, and the catalogue still shows it. Ms. Lakshmi wants objects that protect their own data.",
+        "context": "Encapsulation: an object controls how its own data may change.",
+        "task": "Predict how class and instance attributes behave."
+      }
+    },
+    {
+      "activity": "m2-fix-shared-list",
+      "learn": "learn/02-shared-list-trap.md"
+    },
+    {
+      "activity": "m2-underscore",
+      "learn": "learn/03-underscores.md"
+    },
+    {
+      "activity": "m2-predict-mangling"
+    },
+    {
+      "activity": "m2-fill-property",
+      "learn": "learn/04-properties.md"
+    },
+    {
+      "activity": "m2-temperature"
+    },
+    {
+      "activity": "m2-predict-readonly"
+    },
+    {
+      "activity": "m2-match-methods",
+      "learn": "learn/05-class-and-static-methods.md"
+    },
+    {
+      "activity": "m2-date"
+    },
+    {
+      "activity": "m2-library-step2",
+      "story": {
+        "title": "Campus Library: protect the copies",
+        "scenario": "Anyone can type book.copies = -5 today. Books should hide their copies behind a read-only property, and members should refuse a borrowing limit outside 1 to 10.",
+        "task": "Add the property, the class method and the Member class."
+      }
+    },
+    {
+      "activity": "m2-safe-account",
+      "learn": "learn/06-going-further-safe-account.md"
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "m2-temperature",
+      "m2-date"
+    ]
+  }
+}

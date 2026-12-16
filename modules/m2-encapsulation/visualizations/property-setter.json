@@ -1,0 +1,125 @@
+{
+  "description": "A property with a validating setter. t.celsius = 25 does not store 25 directly: it calls the setter, which checks the value and stores it in _celsius. t.celsius = -300 calls the setter again, which raises ValueError before storing anything, so the object keeps 25.",
+  "structures": [
+    {
+      "id": "calls",
+      "kind": "stack",
+      "label": "Call stack"
+    },
+    {
+      "id": "t",
+      "kind": "hash-map",
+      "label": "object t"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "t.celsius = 25 looks like a plain assignment, but celsius is a property, so Python calls its setter.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "celsius setter(self, value=25)"
+          ]
+        },
+        "t": {
+          "kind": "hash-map",
+          "entries": []
+        }
+      },
+      "highlight": [
+        "calls/0"
+      ]
+    },
+    {
+      "caption": "The setter checks: 25 is not below -273.15, so it stores self._celsius = 25.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "celsius setter(self, value=25)"
+          ]
+        },
+        "t": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "_celsius",
+              "value": 25
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "t/_celsius"
+      ]
+    },
+    {
+      "caption": "Reading t.celsius calls the getter, which returns self._celsius: 25.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "celsius getter(self)"
+          ]
+        },
+        "t": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "_celsius",
+              "value": 25
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "calls/0"
+      ]
+    },
+    {
+      "caption": "t.celsius = -300 calls the setter again. -300 is below absolute zero: raise ValueError.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "celsius setter(self, value=-300)"
+          ]
+        },
+        "t": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "_celsius",
+              "value": 25
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "calls/0"
+      ]
+    },
+    {
+      "caption": "The error leaves the setter before anything is stored. The object still holds 25: its data stayed valid.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": []
+        },
+        "t": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "_celsius",
+              "value": 25
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "t/_celsius"
+      ]
+    }
+  ]
+}

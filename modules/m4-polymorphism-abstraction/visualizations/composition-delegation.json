@@ -1,0 +1,197 @@
+{
+  "description": "Composition and delegation. A Car object holds an Engine object in its engine attribute. car.start() does not start anything itself: it calls self.engine.start(), which sets the engine's running to True and returns 'engine on'. The car adds its brand and returns 'Tata: engine on'.",
+  "structures": [
+    {
+      "id": "calls",
+      "kind": "stack",
+      "label": "Call stack"
+    },
+    {
+      "id": "car",
+      "kind": "hash-map",
+      "label": "car object"
+    },
+    {
+      "id": "engine",
+      "kind": "hash-map",
+      "label": "engine object (inside car)"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "car = Car(\"Tata\", Engine()). The car has an engine: its engine attribute points to an Engine object.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": []
+        },
+        "car": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "brand",
+              "value": "Tata"
+            },
+            {
+              "key": "engine",
+              "value": "→ Engine"
+            }
+          ]
+        },
+        "engine": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "running",
+              "value": false
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "car/engine"
+      ]
+    },
+    {
+      "caption": "car.start() runs Car.start.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "Car.start(self=car)"
+          ]
+        },
+        "car": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "brand",
+              "value": "Tata"
+            },
+            {
+              "key": "engine",
+              "value": "→ Engine"
+            }
+          ]
+        },
+        "engine": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "running",
+              "value": false
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "calls/0"
+      ]
+    },
+    {
+      "caption": "Car.start delegates: it calls self.engine.start().",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "Car.start(self=car)",
+            "Engine.start(self=engine)"
+          ]
+        },
+        "car": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "brand",
+              "value": "Tata"
+            },
+            {
+              "key": "engine",
+              "value": "→ Engine"
+            }
+          ]
+        },
+        "engine": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "running",
+              "value": false
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "calls/1"
+      ]
+    },
+    {
+      "caption": "Engine.start sets running = True and returns \"engine on\".",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "Car.start(self=car)",
+            "Engine.start(self=engine)"
+          ]
+        },
+        "car": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "brand",
+              "value": "Tata"
+            },
+            {
+              "key": "engine",
+              "value": "→ Engine"
+            }
+          ]
+        },
+        "engine": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "running",
+              "value": true
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "engine/running"
+      ]
+    },
+    {
+      "caption": "Car.start adds the brand: \"Tata: engine on\". Swap in an ElectricMotor and Car needs no change.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": []
+        },
+        "car": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "brand",
+              "value": "Tata"
+            },
+            {
+              "key": "engine",
+              "value": "→ Engine"
+            }
+          ]
+        },
+        "engine": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "running",
+              "value": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

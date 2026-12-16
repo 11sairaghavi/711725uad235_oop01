@@ -1,0 +1,268 @@
+{
+  "description": "An exception travelling up the call stack. main calls library.lend, which finds no copies and raises NotAvailableError. lend has no except, so its frame ends and the error moves to main. main's except LibraryError matches, because NotAvailableError is a child of LibraryError, so the error is caught there.",
+  "structures": [
+    {
+      "id": "calls",
+      "kind": "stack",
+      "label": "Call stack"
+    },
+    {
+      "id": "g",
+      "kind": "graph",
+      "label": "Exception classes (arrows point to the parent)"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "main() runs inside try: ... except LibraryError.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "main()  [try / except LibraryError]"
+          ]
+        },
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Exception",
+              "label": "Exception"
+            },
+            {
+              "id": "LibraryError",
+              "label": "LibraryError"
+            },
+            {
+              "id": "NotAvailableError",
+              "label": "NotAvailableError"
+            },
+            {
+              "id": "LimitReachedError",
+              "label": "LimitReachedError"
+            }
+          ],
+          "edges": [
+            {
+              "from": "LibraryError",
+              "to": "Exception"
+            },
+            {
+              "from": "NotAvailableError",
+              "to": "LibraryError"
+            },
+            {
+              "from": "LimitReachedError",
+              "to": "LibraryError"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": "main calls library.lend(\"Emma\", asha).",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "main()  [try / except LibraryError]",
+            "Library.lend('Emma', asha)"
+          ]
+        },
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Exception",
+              "label": "Exception"
+            },
+            {
+              "id": "LibraryError",
+              "label": "LibraryError"
+            },
+            {
+              "id": "NotAvailableError",
+              "label": "NotAvailableError"
+            },
+            {
+              "id": "LimitReachedError",
+              "label": "LimitReachedError"
+            }
+          ],
+          "edges": [
+            {
+              "from": "LibraryError",
+              "to": "Exception"
+            },
+            {
+              "from": "NotAvailableError",
+              "to": "LibraryError"
+            },
+            {
+              "from": "LimitReachedError",
+              "to": "LibraryError"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "calls/1"
+      ]
+    },
+    {
+      "caption": "No copies are left: lend raises NotAvailableError(\"Emma is not available\").",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "main()  [try / except LibraryError]",
+            "Library.lend: raise NotAvailableError"
+          ]
+        },
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Exception",
+              "label": "Exception"
+            },
+            {
+              "id": "LibraryError",
+              "label": "LibraryError"
+            },
+            {
+              "id": "NotAvailableError",
+              "label": "NotAvailableError"
+            },
+            {
+              "id": "LimitReachedError",
+              "label": "LimitReachedError"
+            }
+          ],
+          "edges": [
+            {
+              "from": "LibraryError",
+              "to": "Exception"
+            },
+            {
+              "from": "NotAvailableError",
+              "to": "LibraryError"
+            },
+            {
+              "from": "LimitReachedError",
+              "to": "LibraryError"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "calls/1",
+        "g/NotAvailableError"
+      ]
+    },
+    {
+      "caption": "lend has no except, so its frame ends at once and the error moves up to main.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "main()  [try / except LibraryError]"
+          ]
+        },
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Exception",
+              "label": "Exception"
+            },
+            {
+              "id": "LibraryError",
+              "label": "LibraryError"
+            },
+            {
+              "id": "NotAvailableError",
+              "label": "NotAvailableError"
+            },
+            {
+              "id": "LimitReachedError",
+              "label": "LimitReachedError"
+            }
+          ],
+          "edges": [
+            {
+              "from": "LibraryError",
+              "to": "Exception"
+            },
+            {
+              "from": "NotAvailableError",
+              "to": "LibraryError"
+            },
+            {
+              "from": "LimitReachedError",
+              "to": "LibraryError"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "calls/0"
+      ]
+    },
+    {
+      "caption": "Does except LibraryError match? NotAvailableError's parent is LibraryError: yes. Caught, and the program carries on.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "main()  [handling the error]"
+          ]
+        },
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Exception",
+              "label": "Exception"
+            },
+            {
+              "id": "LibraryError",
+              "label": "LibraryError"
+            },
+            {
+              "id": "NotAvailableError",
+              "label": "NotAvailableError"
+            },
+            {
+              "id": "LimitReachedError",
+              "label": "LimitReachedError"
+            }
+          ],
+          "edges": [
+            {
+              "from": "LibraryError",
+              "to": "Exception"
+            },
+            {
+              "from": "NotAvailableError",
+              "to": "LibraryError"
+            },
+            {
+              "from": "LimitReachedError",
+              "to": "LibraryError"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "g/LibraryError",
+        "g/NotAvailableError-LibraryError"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "description": "The shared list trap. members = [] in the class body creates one list, owned by the class. red.members and blue.members both find that same list, so appending Asha through red and Ravi through blue puts both names in one list. The fix creates a new list for each object in __init__.",
+  "structures": [
+    {
+      "id": "g",
+      "kind": "graph",
+      "label": "Who points to which list"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "members = [] in the class body: one list, created once, owned by the class.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Team",
+              "label": "class Team"
+            },
+            {
+              "id": "L",
+              "label": "list []"
+            }
+          ],
+          "edges": [
+            {
+              "from": "Team",
+              "to": "L"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "g/L"
+      ]
+    },
+    {
+      "caption": "red and blue have no members of their own, so both look it up on the class: the same list.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Team",
+              "label": "class Team"
+            },
+            {
+              "id": "L",
+              "label": "list []"
+            },
+            {
+              "id": "red",
+              "label": "red"
+            },
+            {
+              "id": "blue",
+              "label": "blue"
+            }
+          ],
+          "edges": [
+            {
+              "from": "Team",
+              "to": "L"
+            },
+            {
+              "from": "red",
+              "to": "Team"
+            },
+            {
+              "from": "blue",
+              "to": "Team"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "g/red-Team",
+        "g/blue-Team"
+      ]
+    },
+    {
+      "caption": "red.add(\"Asha\") and blue.add(\"Ravi\") both append to that one list.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Team",
+              "label": "class Team"
+            },
+            {
+              "id": "L",
+              "label": "list ['Asha', 'Ravi']"
+            },
+            {
+              "id": "red",
+              "label": "red"
+            },
+            {
+              "id": "blue",
+              "label": "blue"
+            }
+          ],
+          "edges": [
+            {
+              "from": "Team",
+              "to": "L"
+            },
+            {
+              "from": "red",
+              "to": "Team"
+            },
+            {
+              "from": "blue",
+              "to": "Team"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "g/L"
+      ]
+    },
+    {
+      "caption": "The fix: self.members = [] in __init__ gives each team its own new list.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "red",
+              "label": "red"
+            },
+            {
+              "id": "blue",
+              "label": "blue"
+            },
+            {
+              "id": "L1",
+              "label": "list ['Asha']"
+            },
+            {
+              "id": "L2",
+              "label": "list ['Ravi']"
+            }
+          ],
+          "edges": [
+            {
+              "from": "red",
+              "to": "L1"
+            },
+            {
+              "from": "blue",
+              "to": "L2"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "g/L1",
+        "g/L2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "description": "What happens during Student('Asha', 91). Python creates an empty object, then calls __init__ with that object as self. Each line self.name = name and self.marks = marks adds an attribute to it. When __init__ ends, the finished object is given the name asha.",
+  "structures": [
+    {
+      "id": "calls",
+      "kind": "stack",
+      "label": "Call stack"
+    },
+    {
+      "id": "obj",
+      "kind": "hash-map",
+      "label": "the new object (self)"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Student(\"Asha\", 91): Python first creates a new, empty Student object.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "Student(\"Asha\", 91)"
+          ]
+        },
+        "obj": {
+          "kind": "hash-map",
+          "entries": []
+        }
+      }
+    },
+    {
+      "caption": "It calls __init__(self, \"Asha\", 91). self IS the new object.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "Student(\"Asha\", 91)",
+            "__init__(self, name=\"Asha\", marks=91)"
+          ]
+        },
+        "obj": {
+          "kind": "hash-map",
+          "entries": []
+        }
+      },
+      "highlight": [
+        "calls/1"
+      ]
+    },
+    {
+      "caption": "self.name = name stores \"Asha\" on the object.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "Student(\"Asha\", 91)",
+            "__init__(self, name=\"Asha\", marks=91)"
+          ]
+        },
+        "obj": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "name",
+              "value": "Asha"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "obj/name"
+      ]
+    },
+    {
+      "caption": "self.marks = marks stores 91 on the object.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": [
+            "Student(\"Asha\", 91)",
+            "__init__(self, name=\"Asha\", marks=91)"
+          ]
+        },
+        "obj": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "name",
+              "value": "Asha"
+            },
+            {
+              "key": "marks",
+              "value": 91
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "obj/marks"
+      ]
+    },
+    {
+      "caption": "__init__ ends. It returns nothing; the finished object is what Student(...) gives back, and asha now names it.",
+      "state": {
+        "calls": {
+          "kind": "stack",
+          "items": []
+        },
+        "obj": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "name",
+              "value": "Asha"
+            },
+            {
+              "key": "marks",
+              "value": 91
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

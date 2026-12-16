@@ -1,0 +1,96 @@
+{
+  "id": "m6-advanced",
+  "title": "Advanced OOP: dataclasses, enums, exceptions and design",
+  "description": "The tools professional Python uses every day: dataclasses (defaults, default_factory, frozen, order), enums with methods, your own exception hierarchies, __slots__, the Strategy pattern and the design principles behind good classes. Going further: descriptors, the mechanism behind property, and class registries with __init_subclass__.",
+  "order": 6,
+  "estimated_minutes": 80,
+  "xp_reward": 100,
+  "difficulty": "advanced",
+  "learning_objectives": [
+    "Write dataclasses with defaults, default_factory, frozen=True and order=True",
+    "Use an Enum for a fixed set of choices, with its own methods",
+    "Design an exception hierarchy and catch the right level",
+    "Explain what __slots__ changes",
+    "Apply the Strategy pattern and four design principles",
+    "Explain how a descriptor powers property"
+  ],
+  "skills": [
+    "modern-tools",
+    "design"
+  ],
+  "prerequisites": [
+    "m5-dunder-methods"
+  ],
+  "levels": [
+    {
+      "activity": "m6-predict-dataclass",
+      "learn": "learn/01-dataclasses.md",
+      "story": {
+        "title": "Less boilerplate, fewer bugs",
+        "scenario": "The library program has grown. Half its code is __init__ methods that copy arguments into attributes, and __repr__ methods nobody keeps up to date. Professional Python has tools for exactly this.",
+        "context": "Dataclasses, enums and exception classes are everyday tools of modern Python.",
+        "task": "Predict what a dataclass writes for you."
+      }
+    },
+    {
+      "activity": "m6-fix-default"
+    },
+    {
+      "activity": "m6-version",
+      "learn": "learn/02-frozen-and-order.md"
+    },
+    {
+      "activity": "m6-predict-enum",
+      "learn": "learn/03-enums.md"
+    },
+    {
+      "activity": "m6-traffic"
+    },
+    {
+      "activity": "m6-predict-except",
+      "learn": "learn/04-exception-classes.md"
+    },
+    {
+      "activity": "m6-bank-errors"
+    },
+    {
+      "activity": "m6-predict-slots",
+      "learn": "learn/05-slots.md"
+    },
+    {
+      "activity": "m6-strategy",
+      "learn": "learn/06-strategy-pattern.md"
+    },
+    {
+      "activity": "m6-match-principles",
+      "learn": "learn/07-design-principles.md"
+    },
+    {
+      "activity": "m6-library-step6",
+      "story": {
+        "title": "Campus Library: the last step",
+        "scenario": "Lending must never fail silently. Each loan should come back as a clean record, and each refusal as a clear, catchable error that says exactly what went wrong.",
+        "task": "Add the exceptions, the Loan dataclass and Library.lend."
+      }
+    },
+    {
+      "activity": "m6-predict-descriptor",
+      "learn": "learn/08-going-further-descriptors.md"
+    },
+    {
+      "activity": "m6-registry",
+      "learn": "learn/09-going-further-init-subclass.md"
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "m6-version",
+      "m6-bank-errors",
+      "m6-strategy"
+    ]
+  }
+}

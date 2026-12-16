@@ -1,0 +1,344 @@
+{
+  "description": "The method resolution order of class D(B, C), where B and C both inherit from A. Python lists D first, then its parents from left to right, B then C, and only then their shared parent A, followed by object. That order is D.__mro__, and super() always moves to the next class in it.",
+  "structures": [
+    {
+      "id": "g",
+      "kind": "graph",
+      "label": "class D(B, C); B(A); C(A)"
+    },
+    {
+      "id": "mro",
+      "kind": "array",
+      "label": "D.__mro__"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Start with the class itself: D.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "D",
+              "label": "D"
+            },
+            {
+              "id": "B",
+              "label": "B"
+            },
+            {
+              "id": "C",
+              "label": "C"
+            },
+            {
+              "id": "A",
+              "label": "A"
+            },
+            {
+              "id": "object",
+              "label": "object"
+            }
+          ],
+          "edges": [
+            {
+              "from": "D",
+              "to": "B"
+            },
+            {
+              "from": "D",
+              "to": "C"
+            },
+            {
+              "from": "B",
+              "to": "A"
+            },
+            {
+              "from": "C",
+              "to": "A"
+            },
+            {
+              "from": "A",
+              "to": "object"
+            }
+          ]
+        },
+        "mro": {
+          "kind": "array",
+          "items": [
+            "D"
+          ]
+        }
+      },
+      "highlight": [
+        "g/D",
+        "mro/0"
+      ]
+    },
+    {
+      "caption": "Then its first parent, B.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "D",
+              "label": "D"
+            },
+            {
+              "id": "B",
+              "label": "B"
+            },
+            {
+              "id": "C",
+              "label": "C"
+            },
+            {
+              "id": "A",
+              "label": "A"
+            },
+            {
+              "id": "object",
+              "label": "object"
+            }
+          ],
+          "edges": [
+            {
+              "from": "D",
+              "to": "B"
+            },
+            {
+              "from": "D",
+              "to": "C"
+            },
+            {
+              "from": "B",
+              "to": "A"
+            },
+            {
+              "from": "C",
+              "to": "A"
+            },
+            {
+              "from": "A",
+              "to": "object"
+            }
+          ]
+        },
+        "mro": {
+          "kind": "array",
+          "items": [
+            "D",
+            "B"
+          ]
+        }
+      },
+      "highlight": [
+        "g/B",
+        "g/D-B",
+        "mro/1"
+      ]
+    },
+    {
+      "caption": "Not A yet: C still inherits from A, so C comes next.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "D",
+              "label": "D"
+            },
+            {
+              "id": "B",
+              "label": "B"
+            },
+            {
+              "id": "C",
+              "label": "C"
+            },
+            {
+              "id": "A",
+              "label": "A"
+            },
+            {
+              "id": "object",
+              "label": "object"
+            }
+          ],
+          "edges": [
+            {
+              "from": "D",
+              "to": "B"
+            },
+            {
+              "from": "D",
+              "to": "C"
+            },
+            {
+              "from": "B",
+              "to": "A"
+            },
+            {
+              "from": "C",
+              "to": "A"
+            },
+            {
+              "from": "A",
+              "to": "object"
+            }
+          ]
+        },
+        "mro": {
+          "kind": "array",
+          "items": [
+            "D",
+            "B",
+            "C"
+          ]
+        }
+      },
+      "highlight": [
+        "g/C",
+        "g/D-C",
+        "mro/2"
+      ]
+    },
+    {
+      "caption": "Now every child of A has been listed, so A.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "D",
+              "label": "D"
+            },
+            {
+              "id": "B",
+              "label": "B"
+            },
+            {
+              "id": "C",
+              "label": "C"
+            },
+            {
+              "id": "A",
+              "label": "A"
+            },
+            {
+              "id": "object",
+              "label": "object"
+            }
+          ],
+          "edges": [
+            {
+              "from": "D",
+              "to": "B"
+            },
+            {
+              "from": "D",
+              "to": "C"
+            },
+            {
+              "from": "B",
+              "to": "A"
+            },
+            {
+              "from": "C",
+              "to": "A"
+            },
+            {
+              "from": "A",
+              "to": "object"
+            }
+          ]
+        },
+        "mro": {
+          "kind": "array",
+          "items": [
+            "D",
+            "B",
+            "C",
+            "A"
+          ]
+        }
+      },
+      "highlight": [
+        "g/A",
+        "mro/3"
+      ]
+    },
+    {
+      "caption": "Finally object. So super() inside B, on a D object, goes to C, not to A.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "D",
+              "label": "D"
+            },
+            {
+              "id": "B",
+              "label": "B"
+            },
+            {
+              "id": "C",
+              "label": "C"
+            },
+            {
+              "id": "A",
+              "label": "A"
+            },
+            {
+              "id": "object",
+              "label": "object"
+            }
+          ],
+          "edges": [
+            {
+              "from": "D",
+              "to": "B"
+            },
+            {
+              "from": "D",
+              "to": "C"
+            },
+            {
+              "from": "B",
+              "to": "A"
+            },
+            {
+              "from": "C",
+              "to": "A"
+            },
+            {
+              "from": "A",
+              "to": "object"
+            }
+          ]
+        },
+        "mro": {
+          "kind": "array",
+          "items": [
+            "D",
+            "B",
+            "C",
+            "A",
+            "object"
+          ]
+        }
+      },
+      "highlight": [
+        "g/object",
+        "mro/4"
+      ]
+    }
+  ]
+}

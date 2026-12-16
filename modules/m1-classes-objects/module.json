@@ -1,0 +1,93 @@
+{
+  "id": "m1-classes-objects",
+  "title": "Classes and objects",
+  "description": "Why programs group data and behaviour into objects, then the core of OOP in Python: a class as a blueprint, objects built from it, __init__ and self, attributes and methods, and how names refer to objects in memory.",
+  "order": 1,
+  "estimated_minutes": 70,
+  "xp_reward": 100,
+  "difficulty": "beginner",
+  "learning_objectives": [
+    "Explain what problem classes solve, compared with separate lists and functions",
+    "Tell a class from an object, and an attribute from a method",
+    "Write __init__ and explain what self is",
+    "Write methods that read and change an object's attributes",
+    "Explain that names refer to objects, so two names can share one object",
+    "Tell `is` from `==` for objects"
+  ],
+  "skills": [
+    "classes-objects",
+    "methods-self"
+  ],
+  "prerequisites": [],
+  "levels": [
+    {
+      "activity": "m1-why-oop",
+      "learn": "learn/01-why-oop.md",
+      "story": {
+        "title": "The library's spreadsheet",
+        "scenario": "Ms. Lakshmi runs the college library from three lists: titles, authors and copies, matched by position. Last week someone sorted the titles but not the authors, and every book got the wrong author.\n\nThis course rebuilds the library as a Python program, one idea at a time.",
+        "context": "An object keeps a thing's data and the code that works on it together.",
+        "task": "Pick what a class fixes."
+      }
+    },
+    {
+      "activity": "m1-match-words",
+      "learn": "learn/02-class-and-object.md"
+    },
+    {
+      "activity": "m1-predict-init",
+      "learn": "learn/03-init-and-self.md"
+    },
+    {
+      "activity": "m1-fill-init"
+    },
+    {
+      "activity": "m1-fix-self",
+      "learn": "learn/04-methods.md"
+    },
+    {
+      "activity": "m1-rectangle"
+    },
+    {
+      "activity": "m1-order-class"
+    },
+    {
+      "activity": "m1-predict-alias",
+      "learn": "learn/05-references.md"
+    },
+    {
+      "activity": "m1-is-vs-eq"
+    },
+    {
+      "activity": "m1-bank-account",
+      "story": {
+        "title": "The canteen card",
+        "scenario": "Every student has a canteen card with a balance. Paying for lunch must fail, without changing anything, when the balance is too low.",
+        "task": "Write a BankAccount class with deposit, withdraw and statement."
+      }
+    },
+    {
+      "activity": "m1-library-step1",
+      "story": {
+        "title": "Campus Library: the first class",
+        "scenario": "Time to start the library program. Each book is an object that knows its title, its author and how many copies are on the shelf, and can lend one out.",
+        "context": "This is step 1 of 6. Each module adds one idea to the same program.",
+        "task": "Write the Book class in book.py."
+      }
+    },
+    {
+      "activity": "m1-predict-dict",
+      "learn": "learn/06-going-further-attributes-dict.md"
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "m1-rectangle",
+      "m1-bank-account"
+    ]
+  }
+}

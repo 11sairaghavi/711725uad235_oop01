@@ -1,0 +1,190 @@
+{
+  "description": "How Python finds a method on rex, a Dog. rex.speak() is found in Dog. rex.intro() is not in Dog, so Python moves up to Animal and finds it there. Inside intro, self.speak() starts the search again from rex's own class, Dog, so Dog's speak runs: the child's override wins even when the parent's code calls it.",
+  "structures": [
+    {
+      "id": "g",
+      "kind": "graph",
+      "label": "Classes (arrows point to the parent)"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "rex = Dog(\"Rex\"). Python searches Dog, then Animal, then object: the MRO.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Dog",
+              "label": "Dog: speak"
+            },
+            {
+              "id": "Animal",
+              "label": "Animal: __init__, speak, intro"
+            },
+            {
+              "id": "object",
+              "label": "object"
+            }
+          ],
+          "edges": [
+            {
+              "from": "Dog",
+              "to": "Animal"
+            },
+            {
+              "from": "Animal",
+              "to": "object"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "caption": "rex.speak(): look in Dog. Found: Dog.speak runs and returns \"Woof\".",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Dog",
+              "label": "Dog: speak"
+            },
+            {
+              "id": "Animal",
+              "label": "Animal: __init__, speak, intro"
+            },
+            {
+              "id": "object",
+              "label": "object"
+            }
+          ],
+          "edges": [
+            {
+              "from": "Dog",
+              "to": "Animal"
+            },
+            {
+              "from": "Animal",
+              "to": "object"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "g/Dog"
+      ]
+    },
+    {
+      "caption": "rex.intro(): not in Dog...",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Dog",
+              "label": "Dog: speak"
+            },
+            {
+              "id": "Animal",
+              "label": "Animal: __init__, speak, intro"
+            },
+            {
+              "id": "object",
+              "label": "object"
+            }
+          ],
+          "edges": [
+            {
+              "from": "Dog",
+              "to": "Animal"
+            },
+            {
+              "from": "Animal",
+              "to": "object"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "g/Dog"
+      ]
+    },
+    {
+      "caption": "...so move up to Animal. Found: Animal.intro runs, with self still being rex.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Dog",
+              "label": "Dog: speak"
+            },
+            {
+              "id": "Animal",
+              "label": "Animal: __init__, speak, intro"
+            },
+            {
+              "id": "object",
+              "label": "object"
+            }
+          ],
+          "edges": [
+            {
+              "from": "Dog",
+              "to": "Animal"
+            },
+            {
+              "from": "Animal",
+              "to": "object"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "g/Animal",
+        "g/Dog-Animal"
+      ]
+    },
+    {
+      "caption": "intro calls self.speak(). The search starts again at rex's class, Dog, and finds Dog.speak: \"I am Rex: Woof\".",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Dog",
+              "label": "Dog: speak"
+            },
+            {
+              "id": "Animal",
+              "label": "Animal: __init__, speak, intro"
+            },
+            {
+              "id": "object",
+              "label": "object"
+            }
+          ],
+          "edges": [
+            {
+              "from": "Dog",
+              "to": "Animal"
+            },
+            {
+              "from": "Animal",
+              "to": "object"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "g/Dog"
+      ]
+    }
+  ]
+}

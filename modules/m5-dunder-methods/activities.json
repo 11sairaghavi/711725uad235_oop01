@@ -1,0 +1,469 @@
+[
+  {
+    "id": "m5-predict-str-repr",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: str or repr?",
+    "prompt": "`print` uses `__str__`, but a list shows its items with `__repr__`. What does this program print? Write each line as it appears.",
+    "language": "python",
+    "code": "class Book:\n    def __init__(self, title):\n        self.title = title\n\n    def __str__(self):\n        return f\"the book {self.title}\"\n\n    def __repr__(self):\n        return f\"Book({self.title!r})\"\n\n\nb = Book(\"Emma\")\nprint(b)\nprint([b])\nprint(f\"{b} / {b!r}\")",
+    "expected_output": "the book Emma\n[Book('Emma')]\nthe book Emma / Book('Emma')",
+    "hints": [
+      "`print(b)` and `f\"{b}\"` call `str(b)`.",
+      "Inside a list, and with `!r`, Python uses `repr`."
+    ]
+  },
+  {
+    "id": "m5-match-dunders",
+    "type": "matching",
+    "version": 1,
+    "title": "Syntax to dunder",
+    "prompt": "Match each piece of Python syntax to the special method it calls.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "`len(x)`"
+      },
+      {
+        "id": "l2",
+        "text": "`a + b`"
+      },
+      {
+        "id": "l3",
+        "text": "`a == b`"
+      },
+      {
+        "id": "l4",
+        "text": "`x[i]`"
+      },
+      {
+        "id": "l5",
+        "text": "`item in x`"
+      },
+      {
+        "id": "l6",
+        "text": "`print(x)`"
+      }
+    ],
+    "right": [
+      {
+        "id": "r1",
+        "text": "`x.__len__()`"
+      },
+      {
+        "id": "r3",
+        "text": "`a.__eq__(b)`"
+      },
+      {
+        "id": "r4",
+        "text": "`x.__getitem__(i)`"
+      },
+      {
+        "id": "r5",
+        "text": "`x.__contains__(item)`"
+      },
+      {
+        "id": "r2",
+        "text": "`a.__add__(b)`"
+      },
+      {
+        "id": "r6",
+        "text": "`x.__str__()`"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      },
+      {
+        "left": "l5",
+        "right": "r5"
+      },
+      {
+        "left": "l6",
+        "right": "r6"
+      }
+    ]
+  },
+  {
+    "id": "m5-vector",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Operators: a Vector",
+    "prompt": "Write `Vector(x, y)` so it works with Python's operators:\n\n- `__repr__` returns `Vector(1, 2)`.\n- `v + w` adds the matching parts.\n- `v * 3` and `3 * v` scale both parts (you need `__mul__` and `__rmul__`).\n- `v == w` compares both parts.\n- `abs(v)` returns the length, √(x² + y²).\n\n```\nVector(1, 2) + Vector(3, 4)   ->  Vector(4, 6)\n2 * Vector(1, 2)              ->  Vector(2, 4)\nabs(Vector(3, 4))             ->  5.0\n```",
+    "language": "python",
+    "starter_code": "import math\n\n\nclass Vector:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    # __repr__, __add__, __mul__, __rmul__, __eq__, __abs__\n\n\nv = Vector(1, 2)\nw = Vector(3, 4)\nprint(v + w)\nprint(v * 3)\nprint(2 * v)\nprint(abs(w))\nprint(v + v == v * 2)\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The example",
+        "stdin": "",
+        "expected": {
+          "stdout": "Vector(4, 6)\nVector(3, 6)\nVector(2, 4)\n5.0\nTrue"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "More vectors",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "a = Vector(1, 1)\nb = a + Vector(0, 2)\nassert b == Vector(1, 3) and a == Vector(1, 1), \"+ should build a new vector and leave a unchanged\"\nassert isinstance(a * 2, Vector) and isinstance(2 * a, Vector)\nassert Vector(1, 2) != Vector(2, 1)\nassert (Vector(1, 2) == (1, 2)) is False, \"comparing with a non-Vector should be False, not an error\"\nassert abs(Vector(0, 0)) == 0\nassert repr(Vector(-1, 5)) == \"Vector(-1, 5)\""
+      }
+    ],
+    "hints": [
+      "`__add__(self, other)`: `return Vector(self.x + other.x, self.y + other.y)`.",
+      "`__rmul__` runs for `3 * v`. It can simply `return self * number`.",
+      "In `__eq__`, start with `if not isinstance(other, Vector): return NotImplemented`."
+    ]
+  },
+  {
+    "id": "m5-fix-hash",
+    "type": "debugging",
+    "version": 1,
+    "title": "Debug: equal points, but no set",
+    "prompt": "After adding `__eq__`, putting points in a set crashes with `TypeError: unhashable type`. Fix the class so the program prints `2`: the two equal points count once.",
+    "language": "python",
+    "starter_code": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __eq__(self, other):\n        return isinstance(other, Point) and (self.x, self.y) == (other.x, other.y)\n\n\npoints = {Point(1, 2), Point(1, 2), Point(3, 4)}\nprint(len(points))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Prints 2",
+        "stdin": "",
+        "expected": {
+          "stdout": "2"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Works as a dictionary key",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "d = {Point(0, 0): \"origin\"}\nassert d[Point(0, 0)] == \"origin\"\nassert hash(Point(5, 6)) == hash(Point(5, 6))"
+      }
+    ],
+    "hints": [
+      "Defining `__eq__` switches off the default `__hash__`, so Python refuses to put the objects in a set.",
+      "Add `__hash__` that hashes the same values `__eq__` compares: `return hash((self.x, self.y))`."
+    ]
+  },
+  {
+    "id": "m5-predict-lt",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: sorting with __lt__",
+    "prompt": "Only `__lt__` (less than) is written, comparing marks. What does this program print? Write each line as it appears.",
+    "language": "python",
+    "code": "class Student:\n    def __init__(self, name, marks):\n        self.name = name\n        self.marks = marks\n\n    def __lt__(self, other):\n        return self.marks < other.marks\n\n    def __repr__(self):\n        return self.name\n\n\ngroup = [Student(\"Asha\", 91), Student(\"Ravi\", 78), Student(\"Meena\", 85)]\nprint(sorted(group))\nprint(max(group))\nprint(Student(\"A\", 50) < Student(\"B\", 60))",
+    "expected_output": "[Ravi, Meena, Asha]\nAsha\nTrue",
+    "hints": [
+      "`sorted` puts objects in order using `<`.",
+      "`__repr__` returns just the name, which is how the list prints."
+    ]
+  },
+  {
+    "id": "m5-fill-container",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Fill in: a container",
+    "prompt": "Complete `Shelf` so that `len(shelf)` and `shelf[0]` work.",
+    "template": "class Shelf:\n    def __init__(self, books):\n        self._books = list(books)\n\n    def {{lenm}}(self):\n        return len(self._books)\n\n    def {{getm}}(self, index):\n        return self._books[index]\n\n\nshelf = Shelf([\"Emma\", \"Dune\"])\nprint({{fn}}(shelf), shelf[0])",
+    "blanks": [
+      {
+        "id": "lenm",
+        "accepted": [
+          "__len__"
+        ],
+        "case_sensitive": true
+      },
+      {
+        "id": "getm",
+        "accepted": [
+          "__getitem__"
+        ],
+        "case_sensitive": true
+      },
+      {
+        "id": "fn",
+        "accepted": [
+          "len"
+        ],
+        "case_sensitive": true
+      }
+    ],
+    "hints": [
+      "`len(x)` calls a dunder method named after it.",
+      "Square-bracket indexing calls `__getitem__`."
+    ]
+  },
+  {
+    "id": "m5-playlist",
+    "type": "code-editor",
+    "version": 1,
+    "title": "The container protocol: Playlist",
+    "prompt": "Write `Playlist(name)` that behaves like a built-in collection:\n\n- `add(song)` appends a song.\n- `len(p)` gives the number of songs.\n- `p[0]` gives a song, and slices like `p[1:3]` work too.\n- `\"Song\" in p` checks for a song.\n- `for song in p:` loops over the songs.\n- `repr(p)` gives `Playlist('Chill', 3 songs)`.\n\nKeep the songs in a list inside the object, and pass each operation on to it.",
+    "language": "python",
+    "starter_code": "class Playlist:\n    def __init__(self, name):\n        self.name = name\n        self._songs = []\n\n    # add, __len__, __getitem__, __contains__, __iter__, __repr__\n\n\np = Playlist(\"Chill\")\nfor song in [\"Kesariya\", \"Ilahi\", \"Kun Faya Kun\"]:\n    p.add(song)\nprint(p)\nprint(len(p), p[0], p[-1])\nprint(p[1:])\nprint(\"Ilahi\" in p, \"Believer\" in p)\nfor song in p:\n    print(\"-\", song)\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The example",
+        "stdin": "",
+        "expected": {
+          "stdout": "Playlist('Chill', 3 songs)\n3 Kesariya Kun Faya Kun\n['Ilahi', 'Kun Faya Kun']\nTrue False\n- Kesariya\n- Ilahi\n- Kun Faya Kun"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "An empty playlist and a second one",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "e = Playlist(\"Empty\")\nassert len(e) == 0 and list(e) == [] and \"x\" not in e\nassert repr(e) == \"Playlist('Empty', 0 songs)\"\nf = Playlist(\"F\")\nf.add(\"one\")\nassert len(e) == 0, \"playlists must not share songs\"\nassert \"__contains__\" in Playlist.__dict__ and \"__iter__\" in Playlist.__dict__, \"write __contains__ and __iter__ yourself\""
+      }
+    ],
+    "hints": [
+      "Each dunder can pass the job to the list: `return len(self._songs)`, `return self._songs[index]`, `return song in self._songs`.",
+      "`__iter__` can `return iter(self._songs)`.",
+      "`__repr__`: `f\"Playlist({self.name!r}, {len(self)} songs)\"`."
+    ]
+  },
+  {
+    "id": "m5-countdown",
+    "type": "code-editor",
+    "version": 1,
+    "title": "The iterator protocol: Countdown",
+    "prompt": "A `for` loop calls `iter()` once, then `next()` again and again until `StopIteration` is raised. Write an iterator class `Countdown(start)`:\n\n- `__iter__` returns `self`.\n- `__next__` returns the current number and counts down; after 1, it raises `StopIteration`.\n\n```\nlist(Countdown(3))   ->  [3, 2, 1]\n```",
+    "language": "python",
+    "starter_code": "class Countdown:\n    def __init__(self, start):\n        self.current = start\n\n    # __iter__ and __next__\n\n\nfor n in Countdown(3):\n    print(n)\nprint(\"Lift off!\")\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Counts down",
+        "stdin": "",
+        "expected": {
+          "stdout": "3\n2\n1\nLift off!"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "next() by hand",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "c = Countdown(2)\nassert iter(c) is c, \"__iter__ should return self\"\nassert next(c) == 2 and next(c) == 1\ntry:\n    next(c)\nexcept StopIteration:\n    pass\nelse:\n    raise AssertionError(\"after 1, next() should raise StopIteration\")\nassert list(Countdown(0)) == []\nassert list(Countdown(5)) == [5, 4, 3, 2, 1]"
+      }
+    ],
+    "hints": [
+      "`def __iter__(self): return self`.",
+      "In `__next__`: `if self.current <= 0: raise StopIteration`. Otherwise remember the value, subtract 1, and return the remembered value."
+    ]
+  },
+  {
+    "id": "m5-predict-context",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: a context manager",
+    "prompt": "`with` calls `__enter__` at the start and `__exit__` at the end, even if an error happens. What does this program print? Write each line as it appears.",
+    "language": "python",
+    "code": "class Timer:\n    def __init__(self, name):\n        self.name = name\n\n    def __enter__(self):\n        print(\"start\", self.name)\n        return self\n\n    def __exit__(self, exc_type, exc, tb):\n        print(\"stop\", self.name)\n        return False\n\n\nwith Timer(\"load\") as t:\n    print(\"working on\", t.name)\nprint(\"after\")\n\ntry:\n    with Timer(\"crash\"):\n        raise ValueError(\"oops\")\nexcept ValueError:\n    print(\"caught\")",
+    "expected_output": "start load\nworking on load\nstop load\nafter\nstart crash\nstop crash\ncaught",
+    "hints": [
+      "`as t` receives whatever `__enter__` returns: here, the Timer itself.",
+      "`__exit__` runs before the error reaches the `except`. Returning `False` lets the error carry on."
+    ]
+  },
+  {
+    "id": "m5-predict-call",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: objects you can call",
+    "prompt": "`__call__` lets an object be called like a function. What does this program print? Write each line as it appears.",
+    "language": "python",
+    "code": "class Multiplier:\n    def __init__(self, factor):\n        self.factor = factor\n        self.calls = 0\n\n    def __call__(self, x):\n        self.calls += 1\n        return x * self.factor\n\n\ndouble = Multiplier(2)\ntriple = Multiplier(3)\nprint(double(5), triple(5))\nprint(double(double(1)))\nprint(double.calls, callable(double))",
+    "expected_output": "10 15\n4\n3 True",
+    "hints": [
+      "`double(5)` runs `double.__call__(5)`.",
+      "`double(double(1))` calls `double` twice. Unlike a plain function, the object remembers how often."
+    ]
+  },
+  {
+    "id": "m5-library-step5",
+    "type": "project-step",
+    "version": 1,
+    "title": "Campus Library, step 5: make it feel like Python",
+    "prompt": "Let books and the library work with Python's own syntax: `print(book)`, `==`, `len(library)`, `in` and `for`.\n\n1. **`item.py`:** add `__str__`, returning `self.describe()`, and `__eq__`: two items are equal if they are the same class with the same title and author. Return `NotImplemented` if `other` is not an `Item`.\n2. **`book.py`:** add `__repr__`, returning text like `Book('Fluent Python', 'Luciano Ramalho', 2)`.\n3. **`ebook.py`:** add `__repr__`, returning text like `EBook('Python Tricks', 'Dan Bader', 5)`.\n4. **`library.py`:** add `__len__` (the number of items), `__contains__(title)` (is a title there?) and `__iter__` (loop over the items).\n\n**Replace `main.py`** with:\n\n```python\nfrom book import Book\nfrom ebook import EBook\nfrom library import Library\n\nlibrary = Library(\"Campus Library\")\nlibrary.add(Book(\"Fluent Python\", \"Luciano Ramalho\", 2))\nlibrary.add(Book.from_line(\"Automate the Boring Stuff;Al Sweigart;1\"))\nlibrary.add(EBook(\"Python Tricks\", \"Dan Bader\", 5))\n\nprint(len(library))\nprint(\"Fluent Python\" in library)\nprint(\"Dune\" in library)\nfor item in library:\n    print(item)\nprint(repr(library.find(\"Fluent Python\")))\nprint(Book(\"Emma\", \"Jane Austen\") == Book(\"Emma\", \"Jane Austen\", 3))\n```\n\nIt should print:\n\n```text\n3\nTrue\nFalse\nFluent Python by Luciano Ramalho (2 available)\nAutomate the Boring Stuff by Al Sweigart (1 available)\nPython Tricks by Dan Bader (e-book, 5 MB)\nBook('Fluent Python', 'Luciano Ramalho', 2)\nTrue\n```",
+    "learn": "Python turns its syntax into method calls on your objects: `len(x)` calls `x.__len__()`, `a in x` calls `x.__contains__(a)`, `for i in x` calls `x.__iter__()`, and `print(x)` calls `x.__str__()`.\n\n```python\nclass Team:\n    def __init__(self, names):\n        self._names = list(names)\n\n    def __len__(self):\n        return len(self._names)\n\n    def __iter__(self):\n        return iter(self._names)\n\n\nteam = Team([\"Asha\", \"Ravi\"])\nprint(len(team))\nfor name in team:\n    print(name)\n```\n\n`!r` in an f-string uses `repr()`, which puts quotes round text: `f\"{'Emma'!r}\"` gives `'Emma'`.",
+    "project": "campus-library",
+    "step": 5,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "main.py prints eight lines",
+        "stdin": "",
+        "expected": {
+          "stdout": "3\nTrue\nFalse\nFluent Python by Luciano Ramalho (2 available)\nAutomate the Boring Stuff by Al Sweigart (1 available)\nPython Tricks by Dan Bader (e-book, 5 MB)\nBook('Fluent Python', 'Luciano Ramalho', 2)\nTrue"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Books print and compare",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from book import Book\nfrom ebook import EBook\nb = Book(\"Emma\", \"Jane Austen\", 4)\nassert str(b) == \"Emma by Jane Austen (4 available)\"\nassert repr(b) == \"Book('Emma', 'Jane Austen', 4)\"\nassert repr(EBook(\"X\", \"Y\", 2)) == \"EBook('X', 'Y', 2)\"\nassert b == Book(\"Emma\", \"Jane Austen\", 1), \"the number of copies does not matter for ==\"\nassert b != Book(\"Emma\", \"Someone Else\")\nassert Book(\"X\", \"Y\") != EBook(\"X\", \"Y\", 1), \"a Book and an EBook are never equal\"\nassert (b == \"Emma\") is False"
+      },
+      {
+        "id": "t3",
+        "name": "len, in and for on a Library",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from library import Library\nfrom book import Book\nlib = Library(\"T\")\nassert len(lib) == 0\na, c = Book(\"A\", \"X\"), Book(\"C\", \"Y\")\nlib.add(a)\nlib.add(c)\nassert len(lib) == 2\nassert \"A\" in lib and \"Z\" not in lib\nassert list(lib) == [a, c], \"iterating should give the items in the order they were added\""
+      }
+    ],
+    "hints": [
+      "`__eq__`: `if not isinstance(other, Item): return NotImplemented`, then compare `type(self) is type(other)`, the titles and the authors.",
+      "`__repr__` in `Book`: `return f\"Book({self.title!r}, {self.author!r}, {self._copies})\"`.",
+      "`__iter__` can simply `return iter(self._items)`, and `__contains__` can use `self.find(title) is not None`."
+    ]
+  },
+  {
+    "id": "m5-linked-list",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Going further: a linked list class",
+    "prompt": "Build a linked list from `Node` objects, each holding a `value` and a `next` node:\n\n- `LinkedList.append(value)` adds a node at the end.\n- `len(lst)` counts the nodes.\n- `for v in lst:` gives the values in order (write `__iter__` as a generator with `yield`).\n- `x in lst` works (it can use your `__iter__`).\n- `repr(lst)` gives `1 -> 2 -> 3`, or `empty`.\n\nPress **Visualize** on the lesson's linked-list example to see the nodes pointing to each other.",
+    "language": "python",
+    "starter_code": "class Node:\n    def __init__(self, value):\n        self.value = value\n        self.next = None\n\n\nclass LinkedList:\n    def __init__(self):\n        self.head = None\n\n    # append, __len__, __iter__, __contains__, __repr__\n\n\nlst = LinkedList()\nprint(lst)\nfor v in [1, 2, 3]:\n    lst.append(v)\nprint(lst)\nprint(len(lst), 2 in lst, 9 in lst)\nprint([v * 10 for v in lst])\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The example",
+        "stdin": "",
+        "expected": {
+          "stdout": "empty\n1 -> 2 -> 3\n3 True False\n[10, 20, 30]"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Nodes are linked",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "l = LinkedList()\nl.append(\"a\")\nl.append(\"b\")\nassert isinstance(l.head, Node) and l.head.value == \"a\"\nassert l.head.next.value == \"b\" and l.head.next.next is None, \"each node should point to the next one\"\nassert len(LinkedList()) == 0\nassert list(l) == [\"a\", \"b\"] and list(l) == [\"a\", \"b\"], \"looping twice should work\""
+      }
+    ],
+    "hints": [
+      "`append`: if there is no head, the new node becomes the head. Otherwise walk `node = node.next` until `node.next is None`, then attach.",
+      "`__iter__`: `node = self.head`, then `while node: yield node.value; node = node.next`.",
+      "`__len__` can be `sum(1 for _ in self)`, and `__repr__` can join `str(v)` with `\" -> \"`."
+    ]
+  },
+  {
+    "id": "m5-check-repr",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Checkpoint: __repr__",
+    "prompt": "What is `__repr__` for?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An unambiguous text for programmers, ideally one that looks like the code to rebuild the object",
+        "explanation": "Right: `Vector(1, 2)` tells you exactly what you have. Lists and the debugger use it."
+      },
+      {
+        "id": "b",
+        "text": "A friendly text for end users",
+        "explanation": "That is `__str__`."
+      },
+      {
+        "id": "c",
+        "text": "Comparing two objects",
+        "explanation": "That is `__eq__`."
+      },
+      {
+        "id": "d",
+        "text": "Saving the object to a file"
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m5-check-notimpl",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Checkpoint: NotImplemented",
+    "prompt": "Why should `__eq__` return `NotImplemented` when `other` is a type it does not understand?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It tells Python to try the other object's method, and to fall back to `False` for `==`, instead of crashing or guessing",
+        "explanation": "Right. It is a signal, not an error."
+      },
+      {
+        "id": "b",
+        "text": "It raises an error so the bug is found",
+        "explanation": "`NotImplemented` is returned, not raised, and causes no error for `==`."
+      },
+      {
+        "id": "c",
+        "text": "It makes the objects equal"
+      },
+      {
+        "id": "d",
+        "text": "It is the same as returning `None`",
+        "explanation": "`None` would be treated as false without trying the other object."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m5-check-money",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Checkpoint: operators together",
+    "prompt": "What does this program print? Write each line as it appears.",
+    "language": "python",
+    "code": "class Money:\n    def __init__(self, rupees):\n        self.rupees = rupees\n\n    def __add__(self, other):\n        return Money(self.rupees + other.rupees)\n\n    def __eq__(self, other):\n        return isinstance(other, Money) and self.rupees == other.rupees\n\n    def __lt__(self, other):\n        return self.rupees < other.rupees\n\n    def __str__(self):\n        return f\"Rs {self.rupees}\"\n\n\nwallet = [Money(50), Money(20), Money(30)]\nprint(sum(wallet, Money(0)))\nprint(min(wallet))\nprint(Money(20) + Money(30) == Money(50))",
+    "expected_output": "Rs 100\nRs 20\nTrue",
+    "hints": [
+      "`sum(items, start)` adds each item to the running total with `+`.",
+      "`min` uses `<`."
+    ]
+  }
+]

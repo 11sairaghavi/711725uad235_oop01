@@ -1,0 +1,41 @@
+{
+  "id": "m2-check",
+  "title": "Encapsulation checkpoint",
+  "description": "Class and instance attributes, underscores, properties and class methods.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": null,
+  "shuffle_questions": true,
+  "questions": [
+    {
+      "activity_id": "m2-check-where",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m2-check-setter",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m2-check-cls",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m2-predict-class-attr",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m2-match-methods",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m2-temperature",
+      "points": 30,
+      "required": true
+    }
+  ]
+}

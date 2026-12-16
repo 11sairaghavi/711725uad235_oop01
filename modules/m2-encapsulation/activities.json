@@ -1,0 +1,432 @@
+[
+  {
+    "id": "m2-predict-class-attr",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: shared and own attributes",
+    "prompt": "`school` and `count` belong to the class; `name` belongs to each object. What does this program print? Write each line as it appears.",
+    "language": "python",
+    "code": "class Student:\n    school = \"KG College\"\n    count = 0\n\n    def __init__(self, name):\n        self.name = name\n        Student.count += 1\n\n\na = Student(\"Asha\")\nb = Student(\"Ravi\")\nprint(Student.count)\nprint(a.school, b.school)\na.school = \"Other\"\nprint(a.school, b.school, Student.school)",
+    "expected_output": "2\nKG College KG College\nOther KG College KG College",
+    "hints": [
+      "`a.school` first looks on the object `a`, then on the class.",
+      "`a.school = \"Other\"` creates a new attribute on `a` only. The class attribute is unchanged."
+    ]
+  },
+  {
+    "id": "m2-fix-shared-list",
+    "type": "debugging",
+    "version": 1,
+    "title": "Debug: two teams, one list",
+    "prompt": "Asha joins the red team and Ravi the blue team, but both teams show both people. Fix the class so the program prints `['Asha']` and then `['Ravi']`.",
+    "language": "python",
+    "starter_code": "class Team:\n    members = []\n\n    def __init__(self, name):\n        self.name = name\n\n    def add(self, person):\n        self.members.append(person)\n\n\nred = Team(\"Red\")\nblue = Team(\"Blue\")\nred.add(\"Asha\")\nblue.add(\"Ravi\")\nprint(red.members)\nprint(blue.members)\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Each team has its own members",
+        "stdin": "",
+        "expected": {
+          "stdout": "['Asha']\n['Ravi']"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "A new team starts empty",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "green = Team(\"Green\")\nassert green.members == []\ngreen.add(\"Meena\")\nassert Team(\"X\").members == []"
+      }
+    ],
+    "hints": [
+      "`members = []` at class level is created once and shared by every team.",
+      "Give each object its own list: `self.members = []` inside `__init__`."
+    ]
+  },
+  {
+    "id": "m2-underscore",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "What does _balance mean?",
+    "prompt": "A class stores `self._balance`. What does the single leading underscore do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It tells other programmers \"this is internal; use the methods instead\". Python does not stop anyone reading or changing it.",
+        "explanation": "Right: it is a convention, and every Python programmer respects it."
+      },
+      {
+        "id": "b",
+        "text": "It makes the attribute impossible to read from outside the class.",
+        "explanation": "Python has no truly private attributes."
+      },
+      {
+        "id": "c",
+        "text": "It makes the attribute shared by every object.",
+        "explanation": "That is what a class attribute does; the name does not matter."
+      },
+      {
+        "id": "d",
+        "text": "It makes the attribute read-only.",
+        "explanation": "Only a property without a setter is read-only."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m2-predict-mangling",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: two underscores",
+    "prompt": "A name that starts with two underscores is renamed inside the class. What does this program print? Write each line as it appears.",
+    "language": "python",
+    "code": "class Safe:\n    def __init__(self):\n        self.__code = 1234\n        self._hint = \"four digits\"\n\n\ns = Safe()\nprint(s._hint)\ntry:\n    print(s.__code)\nexcept AttributeError:\n    print(\"no attribute __code\")\nprint(s._Safe__code)",
+    "expected_output": "four digits\nno attribute __code\n1234",
+    "hints": [
+      "Inside the class, `self.__code` is stored as `_Safe__code`.",
+      "So `s.__code` does not exist from outside, but `s._Safe__code` does."
+    ]
+  },
+  {
+    "id": "m2-fill-property",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Fill in: a property with a setter",
+    "prompt": "Complete the class so that every assignment to `marks`, including the one in `__init__`, is checked to be from 0 to 100.",
+    "template": "class Student:\n    def __init__(self, marks):\n        self.marks = marks\n\n    @{{prop}}\n    def marks(self):\n        return self._marks\n\n    @marks.{{setter}}\n    def marks(self, value):\n        if not 0 <= value <= 100:\n            raise {{error}}(\"marks must be from 0 to 100\")\n        self._marks = value",
+    "blanks": [
+      {
+        "id": "prop",
+        "accepted": [
+          "property"
+        ],
+        "case_sensitive": true
+      },
+      {
+        "id": "setter",
+        "accepted": [
+          "setter"
+        ],
+        "case_sensitive": true
+      },
+      {
+        "id": "error",
+        "accepted": [
+          "ValueError"
+        ],
+        "case_sensitive": true
+      }
+    ],
+    "hints": [
+      "The decorator that turns a method into an attribute-like getter.",
+      "The setter is made from the getter: `@marks.____`.",
+      "The built-in exception for a value of the right type but the wrong size."
+    ]
+  },
+  {
+    "id": "m2-temperature",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Properties: Temperature",
+    "prompt": "Write a class `Temperature`:\n\n- `Temperature(celsius)` stores the value through the `celsius` property.\n- The `celsius` setter raises `ValueError` for anything below `-273.15`, absolute zero.\n- A property `fahrenheit` is **computed**: `celsius * 9 / 5 + 32`. Its setter converts back and sets `celsius`, so the same check applies.\n\n```\nt = Temperature(25)\nt.fahrenheit          ->  77.0\nt.fahrenheit = 212\nt.celsius             ->  100.0\nTemperature(-300)     ->  ValueError\n```",
+    "language": "python",
+    "starter_code": "class Temperature:\n    def __init__(self, celsius):\n        self.celsius = celsius     # uses the setter\n\n    # celsius property and setter (check absolute zero)\n    # fahrenheit property and setter\n\n\nt = Temperature(25)\nprint(t.fahrenheit)\nt.fahrenheit = 212\nprint(t.celsius)\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The example",
+        "stdin": "",
+        "expected": {
+          "stdout": "77.0\n100.0"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Every value is checked",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "for bad in (-300, -273.16):\n    try:\n        Temperature(bad)\n    except ValueError:\n        pass\n    else:\n        raise AssertionError(\"Temperature(\" + str(bad) + \") should raise ValueError\")\nt = Temperature(0)\ntry:\n    t.celsius = -500\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"the celsius setter should check new values\")\nassert t.celsius == 0, \"a rejected value must not be stored\"\ntry:\n    t.fahrenheit = -1000\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"setting fahrenheit below absolute zero should raise ValueError\")\nassert Temperature(-273.15).celsius == -273.15, \"absolute zero itself is allowed\"\nassert abs(Temperature(37).fahrenheit - 98.6) < 1e-9"
+      }
+    ],
+    "hints": [
+      "Store the real value in `self._celsius`; the property `celsius` returns it.",
+      "In the `celsius` setter: `if value < -273.15: raise ValueError(...)`, then `self._celsius = value`.",
+      "The `fahrenheit` setter can do `self.celsius = (value - 32) * 5 / 9`, which reuses the check."
+    ]
+  },
+  {
+    "id": "m2-predict-readonly",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: a computed, read-only property",
+    "prompt": "What does this program print? Write each line as it appears.",
+    "language": "python",
+    "code": "class Circle:\n    def __init__(self, radius):\n        self.radius = radius\n\n    @property\n    def diameter(self):\n        return self.radius * 2\n\n\nc = Circle(3)\nprint(c.diameter)\nc.radius = 5\nprint(c.diameter)\ntry:\n    c.diameter = 20\nexcept AttributeError:\n    print(\"diameter is read-only\")",
+    "expected_output": "6\n10\ndiameter is read-only",
+    "hints": [
+      "`diameter` is worked out every time it is read, from the current radius.",
+      "It has no setter, so assigning to it raises `AttributeError`."
+    ]
+  },
+  {
+    "id": "m2-match-methods",
+    "type": "matching",
+    "version": 1,
+    "title": "Four kinds of method",
+    "prompt": "Match each kind of method to what it receives or how it is used.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "an ordinary method"
+      },
+      {
+        "id": "l2",
+        "text": "`@classmethod`"
+      },
+      {
+        "id": "l3",
+        "text": "`@staticmethod`"
+      },
+      {
+        "id": "l4",
+        "text": "`@property`"
+      }
+    ],
+    "right": [
+      {
+        "id": "r2",
+        "text": "receives the class as `cls`"
+      },
+      {
+        "id": "r3",
+        "text": "receives neither the object nor the class"
+      },
+      {
+        "id": "r1",
+        "text": "receives the object as `self`"
+      },
+      {
+        "id": "r4",
+        "text": "is read like an attribute, without brackets"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ]
+  },
+  {
+    "id": "m2-date",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Class and static methods: Date",
+    "prompt": "Write a class `Date` with `day`, `month` and `year`:\n\n- `Date(day, month, year)` stores all three.\n- A **class method** `from_string(text)` builds a date from `\"15-08-1947\"`.\n- A **static method** `is_leap(year)`: divisible by 4, except century years, unless divisible by 400.\n- `describe()` returns `15/08/1947`, with two-digit day and month.\n\n```\nd = Date.from_string(\"15-08-1947\")\nd.describe()          ->  \"15/08/1947\"\nDate.is_leap(2000)    ->  True\nDate.is_leap(1900)    ->  False\n```",
+    "language": "python",
+    "starter_code": "class Date:\n    def __init__(self, day, month, year):\n        pass\n\n    # @classmethod from_string(cls, text)\n    # @staticmethod is_leap(year)\n    # describe(self)\n\n\nd = Date.from_string(\"15-08-1947\")\nprint(d.describe())\nprint(Date.is_leap(2000))\nprint(Date.is_leap(1900))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The example",
+        "stdin": "",
+        "expected": {
+          "stdout": "15/08/1947\nTrue\nFalse"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "More dates",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "d = Date.from_string(\"01-01-2024\")\nassert isinstance(d, Date)\nassert (d.day, d.month, d.year) == (1, 1, 2024), \"from_string should store numbers, not text\"\nassert d.describe() == \"01/01/2024\"\nassert Date.is_leap(2024) is True and Date.is_leap(2023) is False\nassert d.is_leap(2100) is False, \"a static method can be called on an object too\"\nclass Holiday(Date):\n    pass\nassert type(Holiday.from_string(\"26-01-1950\")) is Holiday, \"use cls(...) so subclasses get their own type\""
+      }
+    ],
+    "hints": [
+      "`from_string`: `day, month, year = text.split(\"-\")`, then `return cls(int(day), int(month), int(year))`.",
+      "`is_leap`: `return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)`.",
+      "`f\"{self.day:02d}\"` pads a number to two digits."
+    ]
+  },
+  {
+    "id": "m2-library-step2",
+    "type": "project-step",
+    "version": 1,
+    "title": "Campus Library, step 2: protect the data",
+    "prompt": "Nobody outside a book should be able to set its copies to `-5`. Protect the data:\n\n**In `book.py`:**\n\n1. Rename the attribute `copies` to `_copies` (the underscore says \"internal\"), everywhere in the class.\n2. Add a read-only property `available` that returns `_copies`, and use it in `describe`.\n3. Add a class method `from_line(cls, line)` that builds a book from text like `\"Emma;Jane Austen;4\"`.\n\n**In the new `member.py`**, write `Member`:\n\n- `__init__(self, name, max_books=3)` stores `name`, sets `max_books`, and starts an empty list `_books`.\n- A property `max_books` with a setter that raises `ValueError` unless the value is from 1 to 10.\n- A read-only property `books` that returns `_books` as a tuple.\n- `can_borrow()` returns `True` while the member has fewer books than `max_books`.\n\n**Replace `main.py`** with:\n\n```python\nfrom book import Book\nfrom member import Member\n\nfluent = Book(\"Fluent Python\", \"Luciano Ramalho\", 2)\nprint(fluent.describe())\nfluent.borrow()\nprint(fluent.describe())\n\nasha = Member(\"Asha\", 2)\nprint(asha.name, \"can borrow\", asha.max_books, \"books\")\nboring = Book.from_line(\"Automate the Boring Stuff;Al Sweigart;1\")\nprint(boring.describe())\n```\n\nIt should print:\n\n```text\nFluent Python by Luciano Ramalho (2 available)\nFluent Python by Luciano Ramalho (1 available)\nAsha can borrow 2 books\nAutomate the Boring Stuff by Al Sweigart (1 available)\n```",
+    "learn": "A **property** looks like an attribute but runs a method. Without a setter it is read-only; with one, every assignment is checked:\n\n```python\nclass Box:\n    def __init__(self, size):\n        self.size = size          # goes through the setter\n\n    @property\n    def size(self):\n        return self._size\n\n    @size.setter\n    def size(self, value):\n        if value <= 0:\n            raise ValueError(\"size must be positive\")\n        self._size = value\n\n\nprint(Box(3).size)\n```\n\nA **class method** gets the class as `cls`, so `return cls(...)` builds a new object: an alternative constructor.",
+    "project": "campus-library",
+    "step": 2,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "main.py prints four lines",
+        "stdin": "",
+        "expected": {
+          "stdout": "Fluent Python by Luciano Ramalho (2 available)\nFluent Python by Luciano Ramalho (1 available)\nAsha can borrow 2 books\nAutomate the Boring Stuff by Al Sweigart (1 available)"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Book hides its copies",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from book import Book\nb = Book(\"Dune\", \"Frank Herbert\", 2)\nassert b.available == 2\nb.borrow()\nassert b.available == 1\nassert not hasattr(b, \"copies\"), \"rename copies to _copies\"\ntry:\n    b.available = 9\nexcept AttributeError:\n    pass\nelse:\n    raise AssertionError('available should be read-only: give it no setter')\ne = Book.from_line(\"Emma;Jane Austen;4\")\nassert isinstance(e, Book)\nassert (e.title, e.author, e.available) == (\"Emma\", \"Jane Austen\", 4), \"from_line should turn the copies into an int\""
+      },
+      {
+        "id": "t3",
+        "name": "Member checks max_books",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from member import Member\nm = Member(\"Ravi\")\nassert m.max_books == 3, \"max_books should default to 3\"\nm.max_books = 5\nassert m.max_books == 5\ntry:\n    Member(\"X\", 0)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('max_books 0 should raise ValueError')\ntry:\n    Member(\"X\", 11)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('max_books 11 should raise ValueError')\ntry:\n    m.max_books = -1\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError('the setter should check every new value')\nassert m.books == () and isinstance(m.books, tuple), \"books should be a tuple\"\nassert m.can_borrow() is True"
+      }
+    ],
+    "hints": [
+      "In `book.py`, replace `self.copies` with `self._copies` everywhere, then add `@property` above `def available(self): return self._copies`.",
+      "`from_line`: `title, author, copies = line.split(\";\")`, then `return cls(title, author, int(copies))`.",
+      "In `Member.__init__`, write `self.max_books = max_books` so the setter checks it. The setter stores the value in `self._max_books`."
+    ],
+    "files": {
+      "member.py": "class Member:\n    def __init__(self, name, max_books=3):\n        self.name = name\n        # set max_books (through the property) and start an empty list _books\n\n    # property max_books, with a setter that allows only 1 to 10\n\n    # read-only property books: _books as a tuple\n\n    # can_borrow(): fewer books than max_books?\n"
+    }
+  },
+  {
+    "id": "m2-safe-account",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Going further: an account nobody can cheat",
+    "prompt": "Write `SafeAccount(owner)`, whose data can only change through its methods:\n\n- `balance` is a **read-only** property; the real value lives in `_balance`, starting at 0.\n- `deposit(amount)` and `withdraw(amount)` raise `ValueError` if `amount` is not positive. `withdraw` also raises `ValueError` if the balance is too small.\n- Every successful call adds a tuple to a private list: `(\"deposit\", 100)` or `(\"withdraw\", 30)`.\n- `history` is a read-only property returning that list **as a tuple**, so outside code cannot change it.\n\n```\nacc = SafeAccount(\"Asha\")\nacc.deposit(100)\nacc.withdraw(30)\nacc.balance    ->  70\nacc.history    ->  (('deposit', 100), ('withdraw', 30))\n```",
+    "language": "python",
+    "starter_code": "class SafeAccount:\n    def __init__(self, owner):\n        self.owner = owner\n        self._balance = 0\n        self._history = []\n\n    # balance and history: read-only properties\n    # deposit and withdraw: check, change, record\n\n\nacc = SafeAccount(\"Asha\")\nacc.deposit(100)\nacc.withdraw(30)\nprint(acc.balance)\nprint(acc.history)\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The example",
+        "stdin": "",
+        "expected": {
+          "stdout": "70\n(('deposit', 100), ('withdraw', 30))"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Nothing can be cheated",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "a = SafeAccount(\"Ravi\")\nfor bad in (0, -5):\n    for op in (a.deposit, a.withdraw):\n        try:\n            op(bad)\n        except ValueError:\n            pass\n        else:\n            raise AssertionError(\"amounts must be positive\")\ntry:\n    a.withdraw(1)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"cannot withdraw more than the balance\")\nassert a.history == (), \"failed calls must not be recorded\"\ntry:\n    a.balance = 1000000\nexcept AttributeError:\n    pass\nelse:\n    raise AssertionError(\"balance should be read-only\")\na.deposit(5)\nh = a.history\nassert isinstance(h, tuple), \"history should be a tuple\"\nassert a.balance == 5 and h == ((\"deposit\", 5),)"
+      }
+    ],
+    "hints": [
+      "`@property def balance(self): return self._balance`, with no setter.",
+      "Check first, then change: `if amount <= 0: raise ValueError(...)`.",
+      "`history` returns `tuple(self._history)`: a copy that cannot be changed."
+    ]
+  },
+  {
+    "id": "m2-check-where",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Checkpoint: where should it live?",
+    "prompt": "Every `Student` object needs the same `pass_mark = 40`, and if it changes, it changes for everyone. Where should it go?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A class attribute: `pass_mark = 40` in the class body",
+        "explanation": "Right: one value, shared by every object."
+      },
+      {
+        "id": "b",
+        "text": "`self.pass_mark = 40` in `__init__`",
+        "explanation": "That gives every object its own copy, which could drift apart."
+      },
+      {
+        "id": "c",
+        "text": "A global variable outside the class",
+        "explanation": "It belongs to the idea of a student, so keep it in the class."
+      },
+      {
+        "id": "d",
+        "text": "A local variable inside each method",
+        "explanation": "It would vanish when each method ends."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m2-check-setter",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Checkpoint: why self.marks in __init__?",
+    "prompt": "In a class with a `marks` property and setter, why does `__init__` write `self.marks = marks` rather than `self._marks = marks`?",
+    "options": [
+      {
+        "id": "a",
+        "text": "So the value passes through the setter and gets checked, even when the object is first created",
+        "explanation": "Right. Writing `self._marks` would skip the check."
+      },
+      {
+        "id": "b",
+        "text": "Because `self._marks` is not allowed inside `__init__`",
+        "explanation": "It is allowed; it just bypasses the validation."
+      },
+      {
+        "id": "c",
+        "text": "Because the property makes `__init__` faster",
+        "explanation": "Speed is not the reason."
+      },
+      {
+        "id": "d",
+        "text": "There is no difference",
+        "explanation": "One is checked, the other is not."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m2-check-cls",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Checkpoint: a class method counts",
+    "prompt": "What does this program print? Write each value on its own line.",
+    "language": "python",
+    "code": "class Order:\n    made = 0\n\n    def __init__(self, item):\n        self.item = item\n        Order.made += 1\n\n    @classmethod\n    def tea(cls):\n        return cls(\"tea\")\n\n\nfirst = Order(\"dosa\")\nsecond = Order.tea()\nprint(second.item)\nprint(Order.made)",
+    "expected_output": "tea\n2",
+    "hints": [
+      "`Order.tea()` calls `cls(\"tea\")`, which is `Order(\"tea\")`, so `__init__` runs again."
+    ]
+  }
+]

@@ -1,0 +1,92 @@
+{
+  "id": "m5-dunder-methods",
+  "title": "Special methods: making objects feel built-in",
+  "description": "The double-underscore (dunder) methods Python calls behind its syntax: __str__ and __repr__, operators such as __add__, comparison with __eq__ and __lt__, hashing, the container protocol (__len__, __getitem__, __contains__, __iter__), iterators with __next__, __call__, and context managers with __enter__ and __exit__.",
+  "order": 5,
+  "estimated_minutes": 75,
+  "xp_reward": 100,
+  "difficulty": "intermediate",
+  "learning_objectives": [
+    "Write __str__ for people and __repr__ for programmers",
+    "Overload operators such as + and * with __add__, __mul__ and __rmul__",
+    "Write __eq__ and __hash__ together, and __lt__ for sorting",
+    "Make a class work with len, indexing, in and for",
+    "Write an iterator with __iter__ and __next__",
+    "Write a context manager with __enter__ and __exit__"
+  ],
+  "skills": [
+    "dunder-methods",
+    "protocols"
+  ],
+  "prerequisites": [
+    "m4-polymorphism-abstraction"
+  ],
+  "levels": [
+    {
+      "activity": "m5-predict-str-repr",
+      "learn": "learn/01-str-and-repr.md",
+      "story": {
+        "title": "Gibberish on the screen",
+        "scenario": "Ms. Lakshmi printed the library's books and got lines of gibberish: the word object followed by a memory address. Python's own types print nicely, compare with ==, and work with len, in and for. Your classes can too.",
+        "context": "Special methods let your objects work with Python's own syntax.",
+        "task": "Predict when Python uses str and when it uses repr."
+      }
+    },
+    {
+      "activity": "m5-match-dunders",
+      "learn": "learn/02-dunder-map.md"
+    },
+    {
+      "activity": "m5-vector",
+      "learn": "learn/03-operators.md"
+    },
+    {
+      "activity": "m5-fix-hash",
+      "learn": "learn/04-eq-and-hash.md"
+    },
+    {
+      "activity": "m5-predict-lt",
+      "learn": "learn/05-ordering.md"
+    },
+    {
+      "activity": "m5-fill-container",
+      "learn": "learn/06-container-protocol.md"
+    },
+    {
+      "activity": "m5-playlist"
+    },
+    {
+      "activity": "m5-countdown",
+      "learn": "learn/07-iterators.md"
+    },
+    {
+      "activity": "m5-predict-context",
+      "learn": "learn/08-context-managers.md"
+    },
+    {
+      "activity": "m5-predict-call"
+    },
+    {
+      "activity": "m5-library-step5",
+      "story": {
+        "title": "Campus Library: speak Python",
+        "scenario": "Ms. Lakshmi wants to write len(library), 'Emma' in library and for item in library, and to see readable books when printing them.",
+        "task": "Add the special methods to Item, Book, EBook and Library."
+      }
+    },
+    {
+      "activity": "m5-linked-list",
+      "learn": "learn/09-going-further-linked-list.md"
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "m5-vector",
+      "m5-playlist"
+    ]
+  }
+}

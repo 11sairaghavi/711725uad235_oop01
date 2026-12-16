@@ -1,0 +1,41 @@
+{
+  "id": "m4-check",
+  "title": "Polymorphism and abstraction checkpoint",
+  "description": "Polymorphism, duck typing, abstract classes and composition.",
+  "passing_score": 60,
+  "attempt_limit": null,
+  "time_limit_minutes": null,
+  "shuffle_questions": true,
+  "questions": [
+    {
+      "activity_id": "m4-check-poly",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m4-check-abstract",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m4-check-delegate",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m4-predict-abstract",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m4-match-isa-hasa",
+      "points": 10,
+      "required": true
+    },
+    {
+      "activity_id": "m4-shapes",
+      "points": 30,
+      "required": true
+    }
+  ]
+}

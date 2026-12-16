@@ -1,0 +1,489 @@
+[
+  {
+    "id": "m6-predict-dataclass",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: a dataclass",
+    "prompt": "`@dataclass` writes `__init__`, `__repr__` and `__eq__` from the fields. What does this program print? Write each line as it appears.",
+    "language": "python",
+    "code": "from dataclasses import dataclass\n\n\n@dataclass\nclass Point:\n    x: int\n    y: int = 0\n\n\np = Point(3)\nq = Point(3, 0)\nprint(p)\nprint(p == q, p is q)\np.y = 5\nprint(p)",
+    "expected_output": "Point(x=3, y=0)\nTrue False\nPoint(x=3, y=5)",
+    "hints": [
+      "`y` has a default of 0, so `Point(3)` is `Point(x=3, y=0)`.",
+      "The generated `__eq__` compares fields; `is` still compares identity."
+    ]
+  },
+  {
+    "id": "m6-fix-default",
+    "type": "debugging",
+    "version": 1,
+    "title": "Debug: a list as a default",
+    "prompt": "Python refuses to create this dataclass: `ValueError: mutable default <class 'list'> for field items is not allowed`. Fix it so every cart gets its own empty list and the program prints `['pen']` and `[]`.",
+    "language": "python",
+    "starter_code": "from dataclasses import dataclass\n\n\n@dataclass\nclass Cart:\n    owner: str\n    items: list = []\n\n\na = Cart(\"Asha\")\nb = Cart(\"Ravi\")\na.items.append(\"pen\")\nprint(a.items)\nprint(b.items)\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Each cart has its own list",
+        "stdin": "",
+        "expected": {
+          "stdout": "['pen']\n[]"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Still a dataclass",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "import dataclasses\nassert dataclasses.is_dataclass(Cart)\nassert Cart(\"X\", [\"a\"]).items == [\"a\"]"
+      }
+    ],
+    "hints": [
+      "One shared list would be the trap from module 2; dataclasses refuse it.",
+      "Use `field(default_factory=list)`, and import `field` from `dataclasses`: it calls `list()` for every new object."
+    ]
+  },
+  {
+    "id": "m6-version",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Dataclasses: sortable versions",
+    "prompt": "Write a dataclass `Version` with `major`, `minor` and `patch` (all `int`), using `@dataclass(order=True, frozen=True)`:\n\n- A class method `parse(text)` turns `\"1.10.0\"` into `Version(1, 10, 0)`.\n- `__str__` returns `1.10.0`.\n\n`order=True` compares the fields in order, like tuples, so `1.10.0` correctly comes **after** `1.9.2`, which text comparison gets wrong. `frozen=True` makes versions read-only and usable in sets.",
+    "language": "python",
+    "starter_code": "from dataclasses import dataclass\n\n\n# @dataclass(order=True, frozen=True)\n# class Version: ...\n\n\nreleases = [Version.parse(t) for t in [\"1.10.0\", \"1.9.2\", \"2.0.0\", \"1.9.10\"]]\nprint([str(v) for v in sorted(releases)])\nprint(max(releases))\nprint(Version.parse(\"1.2.3\") == Version(1, 2, 3))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The example",
+        "stdin": "",
+        "expected": {
+          "stdout": "['1.9.2', '1.9.10', '1.10.0', '2.0.0']\n2.0.0\nTrue"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Ordered and frozen",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "v = Version(1, 2, 3)\nassert Version(1, 2, 3) < Version(1, 3, 0) < Version(2, 0, 0)\nassert repr(v) == \"Version(major=1, minor=2, patch=3)\", \"keep the dataclass repr\"\nassert len({Version(1, 0, 0), Version(1, 0, 0)}) == 1, \"frozen dataclasses can go in sets\"\ntry:\n    v.major = 9\nexcept AttributeError:\n    pass\nelse:\n    raise AssertionError(\"Version should be frozen\")\np = Version.parse(\"10.0.1\")\nassert (p.major, p.minor, p.patch) == (10, 0, 1) and isinstance(p.major, int)"
+      }
+    ],
+    "hints": [
+      "Fields are written as `major: int`, one per line, under the decorator.",
+      "`parse`: `return cls(*(int(part) for part in text.split(\".\")))`.",
+      "`__str__` is not written by `@dataclass` when you define it yourself: `return f\"{self.major}.{self.minor}.{self.patch}\"`."
+    ]
+  },
+  {
+    "id": "m6-predict-enum",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: an Enum",
+    "prompt": "An `Enum` is a fixed set of named values. What does this program print? Write each line as it appears.",
+    "language": "python",
+    "code": "from enum import Enum\n\n\nclass Light(Enum):\n    RED = 1\n    AMBER = 2\n    GREEN = 3\n\n\nprint(Light.RED)\nprint(Light.GREEN.name, Light.GREEN.value)\nprint(Light(2))\nprint(Light.RED is Light[\"RED\"])\nprint([light.name for light in Light])",
+    "expected_output": "Light.RED\nGREEN 3\nLight.AMBER\nTrue\n['RED', 'AMBER', 'GREEN']",
+    "hints": [
+      "`Light(2)` looks a member up by value; `Light[\"RED\"]` by name.",
+      "Each member exists exactly once, so `is` works."
+    ]
+  },
+  {
+    "id": "m6-traffic",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Enums with methods: a traffic light",
+    "prompt": "Write an `Enum` called `Light` with the members `RED`, `GREEN` and `AMBER` (values `\"red\"`, `\"green\"`, `\"amber\"`), and give it:\n\n- a method `next()` that returns the light that follows: RED → GREEN → AMBER → RED;\n- a property `seconds`: RED 30, GREEN 25, AMBER 5.\n\n```\nLight.RED.next()        ->  Light.GREEN\nLight.AMBER.next()      ->  Light.RED\nLight.GREEN.seconds     ->  25\n```",
+    "language": "python",
+    "starter_code": "from enum import Enum\n\n\nclass Light(Enum):\n    RED = \"red\"\n    GREEN = \"green\"\n    AMBER = \"amber\"\n\n    # next() and the seconds property\n\n\nlight = Light.RED\nfor _ in range(4):\n    print(light.name, light.seconds)\n    light = light.next()\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "One full cycle and back to red",
+        "stdin": "",
+        "expected": {
+          "stdout": "RED 30\nGREEN 25\nAMBER 5\nRED 30"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Every member",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert Light.GREEN.next() is Light.AMBER and Light.AMBER.next() is Light.RED\nassert [l.seconds for l in Light] == [30, 25, 5]\nassert Light(\"amber\") is Light.AMBER\nassert len(Light) == 3"
+      }
+    ],
+    "hints": [
+      "Inside an enum method, `self` is a member, such as `Light.RED`.",
+      "`next`: `order = list(Light)`, then `return order[(order.index(self) + 1) % len(order)]`.",
+      "`seconds`: a `@property` that returns `{Light.RED: 30, Light.GREEN: 25, Light.AMBER: 5}[self]`."
+    ]
+  },
+  {
+    "id": "m6-predict-except",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: catching the right level",
+    "prompt": "`NotFound` and `Forbidden` are children of `AppError`. What does this program print? Write each line as it appears.",
+    "language": "python",
+    "code": "class AppError(Exception):\n    pass\n\n\nclass NotFound(AppError):\n    pass\n\n\nclass Forbidden(AppError):\n    pass\n\n\ndef fetch(code):\n    if code == 404:\n        raise NotFound(\"no such page\")\n    if code == 403:\n        raise Forbidden(\"keep out\")\n    return \"ok\"\n\n\nfor code in [200, 404, 403]:\n    try:\n        print(fetch(code))\n    except NotFound as e:\n        print(\"not found:\", e)\n    except AppError as e:\n        print(type(e).__name__, e)",
+    "expected_output": "ok\nnot found: no such page\nForbidden keep out",
+    "hints": [
+      "Python tries the `except` clauses top to bottom and uses the first that matches.",
+      "`Forbidden` is not a `NotFound`, but it is an `AppError`."
+    ]
+  },
+  {
+    "id": "m6-bank-errors",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Your own exceptions",
+    "prompt": "Write an exception hierarchy for a bank:\n\n- `BankError(Exception)`, the base.\n- `InsufficientFunds(BankError)`: `__init__(self, needed, available)` stores both and passes the message `need 500, have 200` to `super().__init__`.\n- `AccountFrozen(BankError)`.\n\nThen finish `Account.withdraw(amount)`: raise `AccountFrozen(\"account is frozen\")` if `frozen` is `True`, raise `InsufficientFunds` if the balance is too small, otherwise subtract.",
+    "language": "python",
+    "starter_code": "class BankError(Exception):\n    pass\n\n\n# InsufficientFunds and AccountFrozen\n\n\nclass Account:\n    def __init__(self, balance):\n        self.balance = balance\n        self.frozen = False\n\n    def withdraw(self, amount):\n        self.balance -= amount\n\n\nacc = Account(200)\ntry:\n    acc.withdraw(500)\nexcept InsufficientFunds as e:\n    print(\"Refused:\", e)\n    print(e.needed - e.available, \"short\")\nacc.frozen = True\ntry:\n    acc.withdraw(10)\nexcept BankError as e:\n    print(type(e).__name__, \"-\", e)\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The example",
+        "stdin": "",
+        "expected": {
+          "stdout": "Refused: need 500, have 200\n300 short\nAccountFrozen - account is frozen"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "The hierarchy",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert issubclass(InsufficientFunds, BankError) and issubclass(AccountFrozen, BankError)\nassert issubclass(BankError, Exception)\ne = InsufficientFunds(10, 3)\nassert (e.needed, e.available, str(e)) == (10, 3, \"need 10, have 3\")\na = Account(50)\na.withdraw(50)\nassert a.balance == 0, \"withdrawing exactly the balance is allowed\"\ntry:\n    a.withdraw(1)\nexcept InsufficientFunds:\n    pass\nelse:\n    raise AssertionError(\"should raise InsufficientFunds\")\nassert a.balance == 0, \"a refused withdrawal must not change the balance\""
+      }
+    ],
+    "hints": [
+      "`class AccountFrozen(BankError): pass` is enough for that one.",
+      "In `InsufficientFunds.__init__`: store `self.needed` and `self.available`, then `super().__init__(f\"need {needed}, have {available}\")`.",
+      "In `withdraw`, check frozen first, then the balance, and subtract only if both checks pass."
+    ]
+  },
+  {
+    "id": "m6-predict-slots",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: __slots__",
+    "prompt": "`__slots__` fixes the list of attributes an object may have, and saves memory. What does this program print? Write each line as it appears.",
+    "language": "python",
+    "code": "class Point:\n    __slots__ = (\"x\", \"y\")\n\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n\np = Point(1, 2)\np.x = 10\nprint(p.x, p.y)\ntry:\n    p.z = 3\nexcept AttributeError:\n    print(\"no z allowed\")\nprint(hasattr(p, \"__dict__\"))",
+    "expected_output": "10 2\nno z allowed\nFalse",
+    "hints": [
+      "Only the names in `__slots__` can be set.",
+      "A slotted object has no `__dict__` at all: that is where the memory saving comes from."
+    ]
+  },
+  {
+    "id": "m6-strategy",
+    "type": "code-editor",
+    "version": 1,
+    "title": "The Strategy pattern: discounts",
+    "prompt": "The **Strategy** pattern puts each way of doing something in its own class, so you can swap them at run time. Write three discount strategies, each with `apply(total)`:\n\n- `NoDiscount`: returns the total.\n- `PercentOff(percent)`: takes that percentage off.\n- `FlatOff(amount)`: takes that amount off, but never goes below 0.\n\nThen `Checkout(strategy)` with `total(prices)`: the sum of the prices with the strategy applied. The strategy can be changed later: `checkout.strategy = FlatOff(50)`. `Checkout` never checks which strategy it has.",
+    "language": "python",
+    "starter_code": "class NoDiscount:\n    pass\n\n\nclass PercentOff:\n    pass\n\n\nclass FlatOff:\n    pass\n\n\nclass Checkout:\n    def __init__(self, strategy):\n        self.strategy = strategy\n\n    def total(self, prices):\n        return 0\n\n\ncart = [200, 300, 100]\ncheckout = Checkout(NoDiscount())\nprint(checkout.total(cart))\ncheckout.strategy = PercentOff(10)\nprint(checkout.total(cart))\ncheckout.strategy = FlatOff(50)\nprint(checkout.total(cart))\nprint(Checkout(FlatOff(1000)).total(cart))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Swapping strategies",
+        "stdin": "",
+        "expected": {
+          "stdout": "600\n540.0\n550\n0"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Any strategy works",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert Checkout(PercentOff(50)).total([10, 10]) == 10\nassert Checkout(NoDiscount()).total([]) == 0\nclass Half:\n    def apply(self, total):\n        return total / 2\nassert Checkout(Half()).total([8]) == 4, \"Checkout should just call strategy.apply\"\nassert FlatOff(5).apply(3) == 0"
+      }
+    ],
+    "hints": [
+      "Each strategy is a tiny class: `__init__` stores its number, and `apply(self, total)` returns the new total.",
+      "`PercentOff.apply`: `return total * (100 - self.percent) / 100`. `FlatOff.apply`: `return max(0, total - self.amount)`.",
+      "`Checkout.total`: `return self.strategy.apply(sum(prices))`."
+    ]
+  },
+  {
+    "id": "m6-match-principles",
+    "type": "matching",
+    "version": 1,
+    "title": "Design principles",
+    "prompt": "Match each principle to what it asks of your classes.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "Single responsibility"
+      },
+      {
+        "id": "l2",
+        "text": "Open for extension, closed for change"
+      },
+      {
+        "id": "l3",
+        "text": "Liskov substitution"
+      },
+      {
+        "id": "l4",
+        "text": "Composition over inheritance"
+      }
+    ],
+    "right": [
+      {
+        "id": "r2",
+        "text": "add a new class (like a new strategy) instead of editing working code"
+      },
+      {
+        "id": "r3",
+        "text": "a child must work anywhere its parent is expected"
+      },
+      {
+        "id": "r1",
+        "text": "a class should have one job, and one reason to change"
+      },
+      {
+        "id": "r4",
+        "text": "build behaviour from objects it has, unless it truly is a kind of the parent"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ]
+  },
+  {
+    "id": "m6-library-step6",
+    "type": "project-step",
+    "version": 1,
+    "title": "Campus Library, step 6: lending, errors and loans",
+    "prompt": "Finish the library: lending a book either returns a **loan record** or raises a clear **exception**.\n\n1. **New `errors.py`:** `LibraryError(Exception)`, and two children of it: `NotAvailableError` and `LimitReachedError`.\n2. **New `loan.py`:** a frozen dataclass `Loan` with the fields `title: str`, `member: str` and `days: int`.\n3. **`member.py`:** add `record(self, item)`, which adds the item to `_books`.\n4. **`library.py`:** add `lend(self, title, member)`. Check in this order:\n   - no such title: raise `LibraryError(\"No book called Dune\")`, with the real title;\n   - the member cannot borrow: raise `LimitReachedError(\"Asha has reached the limit of 2\")`;\n   - the item's `borrow()` returns `False`: raise `NotAvailableError(\"Fluent Python is not available\")`.\n\n   Otherwise record the item on the member and return `Loan(title, member.name, item.loan_days())`.\n\n**Replace `main.py`** with:\n\n```python\nfrom book import Book\nfrom ebook import EBook\nfrom errors import LibraryError\nfrom library import Library\nfrom member import Member\n\nlibrary = Library(\"Campus Library\")\nlibrary.add(Book(\"Fluent Python\", \"Luciano Ramalho\", 2))\nlibrary.add(Book.from_line(\"Automate the Boring Stuff;Al Sweigart;1\"))\nlibrary.add(EBook(\"Python Tricks\", \"Dan Bader\", 5))\n\nasha = Member(\"Asha\", 2)\nwanted = [\"Automate the Boring Stuff\", \"Automate the Boring Stuff\", \"Python Tricks\", \"Fluent Python\", \"Dune\"]\nfor title in wanted:\n    try:\n        loan = library.lend(title, asha)\n        print(\"Lent:\", loan)\n    except LibraryError as error:\n        print(type(error).__name__ + \":\", error)\nprint(asha.name, \"has\", len(asha.books), \"books\")\n```\n\nIt should print:\n\n```text\nLent: Loan(title='Automate the Boring Stuff', member='Asha', days=14)\nNotAvailableError: Automate the Boring Stuff is not available\nLent: Loan(title='Python Tricks', member='Asha', days=7)\nLimitReachedError: Asha has reached the limit of 2\nLibraryError: No book called Dune\nAsha has 2 books\n```",
+    "learn": "Your own exceptions are classes. Children of one base class can all be caught with one `except`:\n\n```python\nclass AppError(Exception):\n    pass\n\n\nclass TooBigError(AppError):\n    pass\n\n\ntry:\n    raise TooBigError(\"10 is too big\")\nexcept AppError as error:\n    print(type(error).__name__, error)\n```\n\nA `@dataclass` writes `__init__`, `__repr__` and `__eq__` for you from the fields; `frozen=True` makes its objects read-only.",
+    "project": "campus-library",
+    "step": 6,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "main.py lends and explains",
+        "stdin": "",
+        "expected": {
+          "stdout": "Lent: Loan(title='Automate the Boring Stuff', member='Asha', days=14)\nNotAvailableError: Automate the Boring Stuff is not available\nLent: Loan(title='Python Tricks', member='Asha', days=7)\nLimitReachedError: Asha has reached the limit of 2\nLibraryError: No book called Dune\nAsha has 2 books"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Exceptions and the Loan dataclass",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from errors import LibraryError, NotAvailableError, LimitReachedError\nfrom loan import Loan\nassert issubclass(LibraryError, Exception)\nassert issubclass(NotAvailableError, LibraryError) and issubclass(LimitReachedError, LibraryError)\nloan = Loan(\"Emma\", \"Ravi\", 14)\nassert loan == Loan(\"Emma\", \"Ravi\", 14), \"a dataclass compares its fields\"\nassert repr(loan) == \"Loan(title='Emma', member='Ravi', days=14)\"\ntry:\n    loan.days = 1\nexcept AttributeError:\n    pass\nelse:\n    raise AssertionError('Loan should be frozen=True')\n"
+      },
+      {
+        "id": "t3",
+        "name": "lend checks in the right order",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from library import Library\nfrom book import Book\nfrom member import Member\nfrom errors import LibraryError, NotAvailableError, LimitReachedError\nlib = Library(\"T\")\nlib.add(Book(\"Emma\", \"Jane Austen\", 1))\nlib.add(Book(\"Dune\", \"Frank Herbert\", 5))\nravi = Member(\"Ravi\", 1)\nloan = lib.lend(\"Emma\", ravi)\nassert (loan.title, loan.member, loan.days) == (\"Emma\", \"Ravi\", 14)\nassert len(ravi.books) == 1, \"lend should record the book on the member\"\ntry:\n    lib.lend(\"Dune\", ravi)\nexcept LimitReachedError:\n    pass\nelse:\n    raise AssertionError('Ravi already has 1 of 1 books')\nmeena = Member(\"Meena\")\ntry:\n    lib.lend(\"Emma\", meena)\nexcept NotAvailableError:\n    pass\nelse:\n    raise AssertionError('Emma has no copies left')\ntry:\n    lib.lend(\"Missing\", meena)\nexcept LibraryError as e:\n    assert type(e) is LibraryError and str(e) == \"No book called Missing\"\nelse:\n    raise AssertionError(\"a missing title should raise LibraryError\")\nassert len(meena.books) == 0, \"a failed loan must not be recorded\""
+      }
+    ],
+    "hints": [
+      "`class NotAvailableError(LibraryError): pass` makes a child exception in one line.",
+      "In `loan.py`: put `@dataclass(frozen=True)` above `class Loan:`, then one line per field, like `title: str`.",
+      "At the top of `library.py`, import the exceptions from `errors` and `Loan` from `loan`. In `lend`, `raise` as soon as a check fails."
+    ],
+    "files": {
+      "errors.py": "class LibraryError(Exception):\n    \"\"\"Anything that goes wrong in the library.\"\"\"\n\n\n# NotAvailableError and LimitReachedError, both children of LibraryError\n",
+      "loan.py": "from dataclasses import dataclass\n\n\n# a frozen dataclass Loan with title: str, member: str, days: int\n"
+    }
+  },
+  {
+    "id": "m6-predict-descriptor",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Going further: descriptors",
+    "prompt": "A **descriptor** is an object stored on a class that controls how an attribute is read and set; `property` is built this way. What does this program print? Write each line as it appears.",
+    "language": "python",
+    "code": "class Positive:\n    def __set_name__(self, owner, name):\n        self.name = \"_\" + name\n\n    def __get__(self, obj, objtype=None):\n        return getattr(obj, self.name)\n\n    def __set__(self, obj, value):\n        if value <= 0:\n            raise ValueError(self.name[1:] + \" must be positive\")\n        setattr(obj, self.name, value)\n\n\nclass Product:\n    price = Positive()\n    stock = Positive()\n\n    def __init__(self, price, stock):\n        self.price = price\n        self.stock = stock\n\n\np = Product(50, 3)\nprint(p.price, p.stock)\ntry:\n    p.stock = 0\nexcept ValueError as e:\n    print(e)\nprint(vars(p))",
+    "expected_output": "50 3\nstock must be positive\n{'_price': 50, '_stock': 3}",
+    "hints": [
+      "`__set_name__` runs when the class is created: the descriptor learns it is called `price` or `stock`.",
+      "`self.price = price` calls `Positive.__set__`, which stores the value as `_price` on the object."
+    ]
+  },
+  {
+    "id": "m6-registry",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Going further: a class registry",
+    "prompt": "`__init_subclass__` runs every time a class inherits from yours. Use it to build a **plugin registry**:\n\n- `Exporter.__init_subclass__(cls, **kwargs)` calls `super().__init_subclass__(**kwargs)`, then stores `cls` in `Exporter.registry` under `cls.fmt`.\n- `Exporter.create(fmt)` is a class method that returns a new object of the registered class, or raises `KeyError` for an unknown format.\n\n`CsvExporter` and `JsonExporter` are written; they register themselves just by inheriting. Adding a new format never touches `Exporter`.",
+    "language": "python",
+    "starter_code": "class Exporter:\n    registry = {}\n\n    # __init_subclass__ and create\n\n    def export(self, rows):\n        raise NotImplementedError\n\n\nclass CsvExporter(Exporter):\n    fmt = \"csv\"\n\n    def export(self, rows):\n        return \"\\n\".join(\",\".join(map(str, row)) for row in rows)\n\n\nclass JsonExporter(Exporter):\n    fmt = \"json\"\n\n    def export(self, rows):\n        return str([list(row) for row in rows])\n\n\nprint(sorted(Exporter.registry))\nrows = [(1, \"Asha\"), (2, \"Ravi\")]\nprint(Exporter.create(\"csv\").export(rows))\nprint(Exporter.create(\"json\").export(rows))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The example",
+        "stdin": "",
+        "expected": {
+          "stdout": "['csv', 'json']\n1,Asha\n2,Ravi\n[[1, 'Asha'], [2, 'Ravi']]"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "New formats register themselves",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "class TsvExporter(Exporter):\n    fmt = \"tsv\"\n    def export(self, rows):\n        return \"tsv\"\nassert Exporter.registry[\"tsv\"] is TsvExporter\nassert isinstance(Exporter.create(\"tsv\"), TsvExporter)\ntry:\n    Exporter.create(\"pdf\")\nexcept KeyError:\n    pass\nelse:\n    raise AssertionError(\"an unknown format should raise KeyError\")"
+      }
+    ],
+    "hints": [
+      "`def __init_subclass__(cls, **kwargs):` is automatically a class method; `cls` is the new child class.",
+      "Inside it: `super().__init_subclass__(**kwargs)` then `Exporter.registry[cls.fmt] = cls`.",
+      "`create`: `@classmethod def create(cls, fmt): return cls.registry[fmt]()`."
+    ]
+  },
+  {
+    "id": "m6-check-dataclass",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Final quiz: what @dataclass writes",
+    "prompt": "Which methods does a plain `@dataclass` write for you?",
+    "options": [
+      {
+        "id": "a",
+        "text": "`__init__`, `__repr__` and `__eq__`",
+        "explanation": "Right. `order=True` adds the comparisons, and `frozen=True` adds `__hash__` and blocks assignment."
+      },
+      {
+        "id": "b",
+        "text": "Only `__init__`"
+      },
+      {
+        "id": "c",
+        "text": "`__init__`, `__len__` and `__iter__`"
+      },
+      {
+        "id": "d",
+        "text": "None; it only adds type checking",
+        "explanation": "Annotations are not checked at run time."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m6-check-except-order",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Final quiz: order of except clauses",
+    "prompt": "Why must `except NotFound:` come **before** `except AppError:`?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Python uses the first matching clause, and `AppError` also matches every `NotFound`, so the specific clause would never run",
+        "explanation": "Right: most specific first."
+      },
+      {
+        "id": "b",
+        "text": "Python sorts the clauses alphabetically"
+      },
+      {
+        "id": "c",
+        "text": "Only one `except` clause is allowed"
+      },
+      {
+        "id": "d",
+        "text": "It does not matter",
+        "explanation": "It does: the general one would catch everything first."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m6-check-pillars",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Final quiz: the four pillars",
+    "prompt": "A `Library` keeps `_items` private and offers `add` and `find` (A); `EBook` reuses `Book` (B); `report()` calls `describe()` on any item (C); `Item` is an `ABC` that no one can create (D). Which pillars are these?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A encapsulation, B inheritance, C polymorphism, D abstraction",
+        "explanation": "Right: the four pillars of OOP, all in one project."
+      },
+      {
+        "id": "b",
+        "text": "A inheritance, B encapsulation, C abstraction, D polymorphism"
+      },
+      {
+        "id": "c",
+        "text": "A abstraction, B polymorphism, C inheritance, D encapsulation"
+      },
+      {
+        "id": "d",
+        "text": "A polymorphism, B abstraction, C encapsulation, D inheritance"
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m6-check-final",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Final quiz: everything at once",
+    "prompt": "This short program uses a dataclass, inheritance, polymorphism and a dunder. What does it print? Write each line as it appears.",
+    "language": "python",
+    "code": "from dataclasses import dataclass\n\n\n@dataclass\nclass Animal:\n    name: str\n\n    def sound(self):\n        return \"...\"\n\n    def __str__(self):\n        return f\"{self.name} says {self.sound()}\"\n\n\nclass Cat(Animal):\n    def sound(self):\n        return \"meow\"\n\n\nzoo = [Animal(\"Blob\"), Cat(\"Tom\")]\nfor a in zoo:\n    print(a)\nprint(Cat(\"Tom\") == Cat(\"Tom\"), repr(zoo[1]))",
+    "expected_output": "Blob says ...\nTom says meow\nTrue Cat(name='Tom')",
+    "hints": [
+      "A dataclass's child is also a dataclass with the same fields.",
+      "`__str__` is used by `print`; the generated `__repr__` shows the class name."
+    ]
+  }
+]

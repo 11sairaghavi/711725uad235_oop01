@@ -1,0 +1,222 @@
+{
+  "description": "One class, many objects. The class Student is defined once. Student('Asha', 91) builds an object with its own name and marks, and Student('Ravi', 78) builds a second one. Changing Asha's marks changes only Asha's object.",
+  "structures": [
+    {
+      "id": "g",
+      "kind": "graph",
+      "label": "Class and objects"
+    },
+    {
+      "id": "asha",
+      "kind": "hash-map",
+      "label": "object asha"
+    },
+    {
+      "id": "ravi",
+      "kind": "hash-map",
+      "label": "object ravi"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "class Student: defines the blueprint. No student exists yet.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Student",
+              "label": "class Student"
+            }
+          ],
+          "edges": []
+        },
+        "asha": {
+          "kind": "hash-map",
+          "entries": []
+        },
+        "ravi": {
+          "kind": "hash-map",
+          "entries": []
+        }
+      },
+      "highlight": [
+        "g/Student"
+      ]
+    },
+    {
+      "caption": "asha = Student(\"Asha\", 91) builds the first object from the blueprint.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Student",
+              "label": "class Student"
+            },
+            {
+              "id": "asha",
+              "label": "asha"
+            }
+          ],
+          "edges": [
+            {
+              "from": "Student",
+              "to": "asha"
+            }
+          ]
+        },
+        "asha": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "name",
+              "value": "Asha"
+            },
+            {
+              "key": "marks",
+              "value": 91
+            }
+          ]
+        },
+        "ravi": {
+          "kind": "hash-map",
+          "entries": []
+        }
+      },
+      "highlight": [
+        "g/asha",
+        "asha/name",
+        "asha/marks"
+      ]
+    },
+    {
+      "caption": "ravi = Student(\"Ravi\", 78) builds a second, separate object.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Student",
+              "label": "class Student"
+            },
+            {
+              "id": "asha",
+              "label": "asha"
+            },
+            {
+              "id": "ravi",
+              "label": "ravi"
+            }
+          ],
+          "edges": [
+            {
+              "from": "Student",
+              "to": "asha"
+            },
+            {
+              "from": "Student",
+              "to": "ravi"
+            }
+          ]
+        },
+        "asha": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "name",
+              "value": "Asha"
+            },
+            {
+              "key": "marks",
+              "value": 91
+            }
+          ]
+        },
+        "ravi": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "name",
+              "value": "Ravi"
+            },
+            {
+              "key": "marks",
+              "value": 78
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "g/ravi",
+        "ravi/name",
+        "ravi/marks"
+      ]
+    },
+    {
+      "caption": "asha.marks = 95 changes Asha's object only. Ravi's marks stay 78.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Student",
+              "label": "class Student"
+            },
+            {
+              "id": "asha",
+              "label": "asha"
+            },
+            {
+              "id": "ravi",
+              "label": "ravi"
+            }
+          ],
+          "edges": [
+            {
+              "from": "Student",
+              "to": "asha"
+            },
+            {
+              "from": "Student",
+              "to": "ravi"
+            }
+          ]
+        },
+        "asha": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "name",
+              "value": "Asha"
+            },
+            {
+              "key": "marks",
+              "value": 95
+            }
+          ]
+        },
+        "ravi": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "name",
+              "value": "Ravi"
+            },
+            {
+              "key": "marks",
+              "value": 78
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "asha/marks"
+      ]
+    }
+  ]
+}

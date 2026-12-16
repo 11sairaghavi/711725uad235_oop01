@@ -1,0 +1,162 @@
+{
+  "description": "The Strategy pattern. A Checkout holds one discount strategy at a time. For a cart of 600, NoDiscount gives 600, PercentOff(10) gives 540 and FlatOff(50) gives 550. Swapping the strategy changes the result without changing Checkout's code.",
+  "structures": [
+    {
+      "id": "g",
+      "kind": "graph",
+      "label": "Checkout and its strategy"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Checkout(NoDiscount()): total([200, 300, 100]) = apply(600) = 600.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Checkout",
+              "label": "Checkout"
+            },
+            {
+              "id": "None0",
+              "label": "NoDiscount"
+            },
+            {
+              "id": "Pct",
+              "label": "PercentOff(10)"
+            },
+            {
+              "id": "Flat",
+              "label": "FlatOff(50)"
+            }
+          ],
+          "edges": [
+            {
+              "from": "Checkout",
+              "to": "None0"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "g/Checkout-None0"
+      ]
+    },
+    {
+      "caption": "checkout.strategy = PercentOff(10): the same total() now gives 540.0.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Checkout",
+              "label": "Checkout"
+            },
+            {
+              "id": "None0",
+              "label": "NoDiscount"
+            },
+            {
+              "id": "Pct",
+              "label": "PercentOff(10)"
+            },
+            {
+              "id": "Flat",
+              "label": "FlatOff(50)"
+            }
+          ],
+          "edges": [
+            {
+              "from": "Checkout",
+              "to": "Pct"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "g/Checkout-Pct",
+        "g/Pct"
+      ]
+    },
+    {
+      "caption": "checkout.strategy = FlatOff(50): 550.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Checkout",
+              "label": "Checkout"
+            },
+            {
+              "id": "None0",
+              "label": "NoDiscount"
+            },
+            {
+              "id": "Pct",
+              "label": "PercentOff(10)"
+            },
+            {
+              "id": "Flat",
+              "label": "FlatOff(50)"
+            }
+          ],
+          "edges": [
+            {
+              "from": "Checkout",
+              "to": "Flat"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "g/Checkout-Flat",
+        "g/Flat"
+      ]
+    },
+    {
+      "caption": "A new offer means a new strategy class. Checkout stays closed for change but open for extension.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "Checkout",
+              "label": "Checkout"
+            },
+            {
+              "id": "None0",
+              "label": "NoDiscount"
+            },
+            {
+              "id": "Pct",
+              "label": "PercentOff(10)"
+            },
+            {
+              "id": "Flat",
+              "label": "FlatOff(50)"
+            },
+            {
+              "id": "New",
+              "label": "your new strategy"
+            }
+          ],
+          "edges": [
+            {
+              "from": "Checkout",
+              "to": "Flat"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "g/New"
+      ]
+    }
+  ]
+}

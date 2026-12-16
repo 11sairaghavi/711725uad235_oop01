@@ -1,0 +1,163 @@
+{
+  "description": "What @dataclass adds to a class. Before the decorator, Point has only its two field annotations, x and y with a default of 0. The decorator reads them and writes __init__, which takes x and y; __repr__, which prints Point(x=3, y=0); and __eq__, which compares the fields. frozen=True would add __hash__ and block assignment.",
+  "structures": [
+    {
+      "id": "cls",
+      "kind": "hash-map",
+      "label": "class Point: what it contains"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "You write only the fields: x: int and y: int = 0.",
+      "state": {
+        "cls": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "x",
+              "value": "int field"
+            },
+            {
+              "key": "y",
+              "value": "int field, default 0"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "cls/x",
+        "cls/y"
+      ]
+    },
+    {
+      "caption": "@dataclass reads the fields and writes __init__(self, x, y=0).",
+      "state": {
+        "cls": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "x",
+              "value": "int field"
+            },
+            {
+              "key": "y",
+              "value": "int field, default 0"
+            },
+            {
+              "key": "__init__",
+              "value": "written for you"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "cls/__init__"
+      ]
+    },
+    {
+      "caption": "It writes __repr__, so print shows Point(x=3, y=0).",
+      "state": {
+        "cls": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "x",
+              "value": "int field"
+            },
+            {
+              "key": "y",
+              "value": "int field, default 0"
+            },
+            {
+              "key": "__init__",
+              "value": "written for you"
+            },
+            {
+              "key": "__repr__",
+              "value": "written for you"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "cls/__repr__"
+      ]
+    },
+    {
+      "caption": "It writes __eq__, which compares the fields as a tuple.",
+      "state": {
+        "cls": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "x",
+              "value": "int field"
+            },
+            {
+              "key": "y",
+              "value": "int field, default 0"
+            },
+            {
+              "key": "__init__",
+              "value": "written for you"
+            },
+            {
+              "key": "__repr__",
+              "value": "written for you"
+            },
+            {
+              "key": "__eq__",
+              "value": "written for you"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "cls/__eq__"
+      ]
+    },
+    {
+      "caption": "With frozen=True it also writes __hash__ and blocks assignment; with order=True it writes <, <=, > and >=.",
+      "state": {
+        "cls": {
+          "kind": "hash-map",
+          "entries": [
+            {
+              "key": "x",
+              "value": "int field"
+            },
+            {
+              "key": "y",
+              "value": "int field, default 0"
+            },
+            {
+              "key": "__init__",
+              "value": "written for you"
+            },
+            {
+              "key": "__repr__",
+              "value": "written for you"
+            },
+            {
+              "key": "__eq__",
+              "value": "written for you"
+            },
+            {
+              "key": "__hash__",
+              "value": "frozen=True"
+            },
+            {
+              "key": "__lt__ ...",
+              "value": "order=True"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "cls/__hash__",
+        "cls/__lt__ ..."
+      ]
+    }
+  ]
+}

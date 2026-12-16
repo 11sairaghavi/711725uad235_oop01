@@ -1,0 +1,211 @@
+{
+  "description": "Names point to objects. a = Wallet(100) makes a wallet and points a at it. b = a points b at the same wallet, so b.money = 50 changes the wallet a sees too. c = Wallet(50) makes a second wallet. a is b is True; b is c is False, even though both wallets hold 50.",
+  "structures": [
+    {
+      "id": "g",
+      "kind": "graph",
+      "label": "Names and objects"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "a = Wallet(100): a new wallet object, and the name a points to it.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "a",
+              "label": "name a"
+            },
+            {
+              "id": "w1",
+              "label": "Wallet: money 100"
+            }
+          ],
+          "edges": [
+            {
+              "from": "a",
+              "to": "w1"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "g/w1",
+        "g/a-w1"
+      ]
+    },
+    {
+      "caption": "b = a: no new wallet. b points to the same object as a.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "a",
+              "label": "name a"
+            },
+            {
+              "id": "b",
+              "label": "name b"
+            },
+            {
+              "id": "w1",
+              "label": "Wallet: money 100"
+            }
+          ],
+          "edges": [
+            {
+              "from": "a",
+              "to": "w1"
+            },
+            {
+              "from": "b",
+              "to": "w1"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "g/b-w1"
+      ]
+    },
+    {
+      "caption": "b.money = 50 changes that one object, so a.money is 50 as well.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "a",
+              "label": "name a"
+            },
+            {
+              "id": "b",
+              "label": "name b"
+            },
+            {
+              "id": "w1",
+              "label": "Wallet: money 50"
+            }
+          ],
+          "edges": [
+            {
+              "from": "a",
+              "to": "w1"
+            },
+            {
+              "from": "b",
+              "to": "w1"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "g/w1"
+      ]
+    },
+    {
+      "caption": "c = Wallet(50): a second, separate object.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "a",
+              "label": "name a"
+            },
+            {
+              "id": "b",
+              "label": "name b"
+            },
+            {
+              "id": "c",
+              "label": "name c"
+            },
+            {
+              "id": "w1",
+              "label": "Wallet: money 50"
+            },
+            {
+              "id": "w2",
+              "label": "Wallet: money 50"
+            }
+          ],
+          "edges": [
+            {
+              "from": "a",
+              "to": "w1"
+            },
+            {
+              "from": "b",
+              "to": "w1"
+            },
+            {
+              "from": "c",
+              "to": "w2"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "g/w2",
+        "g/c-w2"
+      ]
+    },
+    {
+      "caption": "a is b: True, same object. b is c: False, two objects that happen to hold the same amount.",
+      "state": {
+        "g": {
+          "kind": "graph",
+          "directed": true,
+          "nodes": [
+            {
+              "id": "a",
+              "label": "name a"
+            },
+            {
+              "id": "b",
+              "label": "name b"
+            },
+            {
+              "id": "c",
+              "label": "name c"
+            },
+            {
+              "id": "w1",
+              "label": "Wallet: money 50"
+            },
+            {
+              "id": "w2",
+              "label": "Wallet: money 50"
+            }
+          ],
+          "edges": [
+            {
+              "from": "a",
+              "to": "w1"
+            },
+            {
+              "from": "b",
+              "to": "w1"
+            },
+            {
+              "from": "c",
+              "to": "w2"
+            }
+          ]
+        }
+      },
+      "highlight": [
+        "g/w1",
+        "g/w2"
+      ]
+    }
+  ]
+}

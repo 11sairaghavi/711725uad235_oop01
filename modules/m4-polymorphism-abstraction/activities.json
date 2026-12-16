@@ -1,0 +1,439 @@
+[
+  {
+    "id": "m4-predict-poly",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: one loop, three shapes",
+    "prompt": "The loop calls `area()` without asking what kind of shape it has. What does this program print? Write each line as it appears.",
+    "language": "python",
+    "code": "class Square:\n    def __init__(self, side):\n        self.side = side\n\n    def area(self):\n        return self.side * self.side\n\n\nclass Rectangle:\n    def __init__(self, w, h):\n        self.w = w\n        self.h = h\n\n    def area(self):\n        return self.w * self.h\n\n\nclass Triangle:\n    def __init__(self, base, height):\n        self.base = base\n        self.height = height\n\n    def area(self):\n        return self.base * self.height / 2\n\n\nshapes = [Square(3), Rectangle(2, 5), Triangle(4, 3)]\nfor shape in shapes:\n    print(type(shape).__name__, shape.area())\nprint(sum(s.area() for s in shapes))",
+    "expected_output": "Square 9\nRectangle 10\nTriangle 6.0\n25.0",
+    "hints": [
+      "Each object runs its own class's `area`.",
+      "`4 * 3 / 2` is a float: `6.0`, so the total is a float too."
+    ]
+  },
+  {
+    "id": "m4-duck",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Duck typing",
+    "prompt": "`def make_noise(thing): return thing.speak()`. `Dog` and `Robot` share no parent class, but both have a `speak()` method. What happens with `make_noise(Robot())`?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It works: Python only needs the object to have a `speak` method",
+        "explanation": "Right: \"if it walks like a duck and quacks like a duck…\". This is duck typing."
+      },
+      {
+        "id": "b",
+        "text": "`TypeError`, because `Robot` does not inherit from `Dog`",
+        "explanation": "Python does not check classes when you call a method."
+      },
+      {
+        "id": "c",
+        "text": "It runs `Dog.speak` instead",
+        "explanation": "Each object runs its own method."
+      },
+      {
+        "id": "d",
+        "text": "It only works if `Robot` is declared abstract",
+        "explanation": "No declaration is needed."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m4-predict-duck",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: does it quack?",
+    "prompt": "What does this program print? Write each line as it appears.",
+    "language": "python",
+    "code": "class Duck:\n    def sound(self):\n        return \"quack\"\n\n\nclass Robot:\n    def sound(self):\n        return \"beep\"\n\n\ndef shout(thing):\n    return thing.sound().upper() + \"!\"\n\n\nfor thing in [Duck(), Robot(), 42]:\n    try:\n        print(shout(thing))\n    except AttributeError:\n        print(type(thing).__name__, \"cannot make a sound\")",
+    "expected_output": "QUACK!\nBEEP!\nint cannot make a sound",
+    "hints": [
+      "`Duck` and `Robot` are unrelated, but both have `sound()`.",
+      "The number 42 has no `sound` method."
+    ]
+  },
+  {
+    "id": "m4-fill-abc",
+    "type": "fill-blanks",
+    "version": 1,
+    "title": "Fill in: an abstract class",
+    "prompt": "Complete the code so that `Payment` cannot be created and every child must write `pay`.",
+    "template": "from abc import {{abc}}, abstractmethod\n\n\nclass Payment({{base}}):\n    @{{deco}}\n    def pay(self, amount):\n        ...",
+    "blanks": [
+      {
+        "id": "abc",
+        "accepted": [
+          "ABC"
+        ],
+        "case_sensitive": true
+      },
+      {
+        "id": "base",
+        "accepted": [
+          "ABC"
+        ],
+        "case_sensitive": true
+      },
+      {
+        "id": "deco",
+        "accepted": [
+          "abstractmethod"
+        ],
+        "case_sensitive": true
+      }
+    ],
+    "hints": [
+      "The helper base class in the `abc` module has the same name as the module, in capitals.",
+      "The decorator marks a method that children must write."
+    ]
+  },
+  {
+    "id": "m4-predict-abstract",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Predict: creating abstract classes",
+    "prompt": "What does this program print? Write each line as it appears.",
+    "language": "python",
+    "code": "from abc import ABC, abstractmethod\n\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self):\n        ...\n\n    def describe(self):\n        return f\"area {self.area()}\"\n\n\nclass Blob(Shape):\n    pass\n\n\nclass Square(Shape):\n    def __init__(self, side):\n        self.side = side\n\n    def area(self):\n        return self.side ** 2\n\n\nfor make in [Shape, Blob, lambda: Square(4)]:\n    try:\n        print(make().describe())\n    except TypeError:\n        print(\"cannot create it\")",
+    "expected_output": "cannot create it\ncannot create it\narea 16",
+    "hints": [
+      "`Shape` has an abstract method, so it cannot be created.",
+      "`Blob` inherits the abstract `area` without writing it, so it is abstract too.",
+      "`Square` writes `area`, so it can be created, and it inherits `describe`."
+    ]
+  },
+  {
+    "id": "m4-shapes",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Abstraction: a Shape family",
+    "prompt": "Write an abstract class `Shape(ABC)` with two abstract methods, `area()` and `perimeter()`, and one ordinary method, `describe()`, that returns text like `Circle: area 12.57, perimeter 12.57`, using `type(self).__name__` and rounding to 2 places.\n\nThen write `Circle(radius)` and `Rectangle(width, height)`. Use `math.pi` for circles. Finally write a function `total_area(shapes)` that adds up the areas of any list of shapes.\n\n```\nCircle(2).describe()          ->  \"Circle: area 12.57, perimeter 12.57\"\nRectangle(3, 4).describe()    ->  \"Rectangle: area 12, perimeter 14\"\n```",
+    "language": "python",
+    "starter_code": "import math\nfrom abc import ABC, abstractmethod\n\n\nclass Shape(ABC):\n    # abstract area and perimeter; describe()\n    pass\n\n\n# class Circle(Shape): ...\n# class Rectangle(Shape): ...\n\n\ndef total_area(shapes):\n    return 0\n\n\nshapes = [Circle(2), Rectangle(3, 4)]\nfor s in shapes:\n    print(s.describe())\nprint(round(total_area(shapes), 2))\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The example",
+        "stdin": "",
+        "expected": {
+          "stdout": "Circle: area 12.57, perimeter 12.57\nRectangle: area 12, perimeter 14\n24.57"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Shape is abstract",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "try:\n    Shape()\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"Shape() should raise TypeError\")\nclass OnlyArea(Shape):\n    def area(self):\n        return 1\ntry:\n    OnlyArea()\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError(\"perimeter should be abstract too\")\nassert issubclass(Circle, Shape) and issubclass(Rectangle, Shape)\nassert \"describe\" not in Circle.__dict__, \"describe belongs in Shape only\"\nclass Unit(Shape):\n    def area(self):\n        return 1\n    def perimeter(self):\n        return 4\nassert Unit().describe() == \"Unit: area 1, perimeter 4\"\nassert total_area([Unit(), Unit(), Rectangle(1, 2)]) == 4\nassert total_area([]) == 0"
+      }
+    ],
+    "hints": [
+      "Mark each abstract method with `@abstractmethod` and give it a body of `...`.",
+      "`describe`: `f\"{type(self).__name__}: area {round(self.area(), 2)}, perimeter {round(self.perimeter(), 2)}\"`.",
+      "`total_area`: `return sum(shape.area() for shape in shapes)`."
+    ]
+  },
+  {
+    "id": "m4-fix-abstract",
+    "type": "debugging",
+    "version": 1,
+    "title": "Debug: a typo makes it abstract",
+    "prompt": "`Square(3)` raises `TypeError: Can't instantiate abstract class`. Find the bug so the program prints `9`.",
+    "language": "python",
+    "starter_code": "from abc import ABC, abstractmethod\n\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self):\n        ...\n\n\nclass Square(Shape):\n    def __init__(self, side):\n        self.side = side\n\n    def aera(self):\n        return self.side * self.side\n\n\nprint(Square(3).area())\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "Prints 9",
+        "stdin": "",
+        "expected": {
+          "stdout": "9"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Square is complete",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "assert Square(5).area() == 25\nassert \"aera\" not in Square.__dict__, \"rename the method rather than adding a second one\""
+      }
+    ],
+    "hints": [
+      "An abstract class stays abstract until **every** abstract method is written with exactly the same name.",
+      "Compare the spelling of the method in `Square` with the one in `Shape`."
+    ]
+  },
+  {
+    "id": "m4-match-isa-hasa",
+    "type": "matching",
+    "version": 1,
+    "title": "Is-a or has-a?",
+    "prompt": "Match each pair to how it should be modelled.",
+    "left": [
+      {
+        "id": "l1",
+        "text": "`Car` and `Vehicle`"
+      },
+      {
+        "id": "l2",
+        "text": "`Car` and `Engine`"
+      },
+      {
+        "id": "l3",
+        "text": "`Manager` and `Employee`"
+      },
+      {
+        "id": "l4",
+        "text": "`Library` and `Book`"
+      }
+    ],
+    "right": [
+      {
+        "id": "r3",
+        "text": "is-a: `Manager` is a kind of `Employee`"
+      },
+      {
+        "id": "r4",
+        "text": "has-a: a `Library` keeps a list of `Book` objects"
+      },
+      {
+        "id": "r2",
+        "text": "has-a: a `Car` object holds an `Engine` object"
+      },
+      {
+        "id": "r1",
+        "text": "is-a: `Car` inherits from `Vehicle`"
+      }
+    ],
+    "pairs": [
+      {
+        "left": "l1",
+        "right": "r1"
+      },
+      {
+        "left": "l2",
+        "right": "r2"
+      },
+      {
+        "left": "l3",
+        "right": "r3"
+      },
+      {
+        "left": "l4",
+        "right": "r4"
+      }
+    ]
+  },
+  {
+    "id": "m4-car",
+    "type": "code-editor",
+    "version": 1,
+    "title": "Composition: a car has an engine",
+    "prompt": "Build a car **from parts** instead of inheriting:\n\n- `Engine` has `running = False`, `start()` that sets it to `True` and returns `\"engine on\"`, and `stop()` that sets it to `False` and returns `\"engine off\"`.\n- `Car(brand, engine)` stores both. `car.start()` **delegates** to its engine and returns `\"Tata: engine on\"`; `stop()` does the same. A property `running` returns the engine's `running`.\n- `ElectricMotor` has the same three members, but `start()` returns `\"motor humming\"`. A car can take either: that is duck typing, so `ElectricMotor` does not inherit from `Engine`.\n\n```\ncar = Car(\"Tata\", Engine())\ncar.start()     ->  \"Tata: engine on\"\ncar.running     ->  True\n```",
+    "language": "python",
+    "starter_code": "class Engine:\n    pass\n\n\nclass ElectricMotor:\n    pass\n\n\nclass Car:\n    def __init__(self, brand, engine):\n        pass\n\n\ncar = Car(\"Tata\", Engine())\nprint(car.start())\nprint(car.running)\nprint(car.stop())\nev = Car(\"Nexon EV\", ElectricMotor())\nprint(ev.start())\n",
+    "tests": [
+      {
+        "id": "t1",
+        "name": "The example",
+        "stdin": "",
+        "expected": {
+          "stdout": "Tata: engine on\nTrue\nTata: engine off\nNexon EV: motor humming"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "The car delegates to its part",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "e = Engine()\nc = Car(\"X\", e)\nassert not issubclass(Car, Engine), \"a car has an engine; it is not one\"\nassert not issubclass(ElectricMotor, Engine)\nassert c.running is False\nc.start()\nassert e.running is True, \"start() should start the car's own engine\"\nassert c.running is True\nc.engine = ElectricMotor()\nassert c.running is False, \"running should come from whichever engine the car has now\"\nassert c.start() == \"X: motor humming\""
+      }
+    ],
+    "hints": [
+      "`Car.__init__` stores `self.brand = brand` and `self.engine = engine`.",
+      "`def start(self): return f\"{self.brand}: {self.engine.start()}\"`.",
+      "`running` is a property: `return self.engine.running`."
+    ]
+  },
+  {
+    "id": "m4-composition-wins",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Composition or inheritance?",
+    "prompt": "You need a `Stack` with only `push`, `pop` and `peek`. Why is `class Stack:` holding a list **better** than `class Stack(list):`?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Inheriting from list also gives `insert`, `sort`, `remove` and indexing, which let users break the stack rules. Holding a list hides them.",
+        "explanation": "Right: composition exposes only what you choose."
+      },
+      {
+        "id": "b",
+        "text": "Classes cannot inherit from list.",
+        "explanation": "They can (you did it in module 3), but here that is too much."
+      },
+      {
+        "id": "c",
+        "text": "Composition makes `push` faster.",
+        "explanation": "Speed is the same."
+      },
+      {
+        "id": "d",
+        "text": "There is no difference.",
+        "explanation": "There is: what the class allows users to do."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m4-library-step4",
+    "type": "project-step",
+    "version": 1,
+    "title": "Campus Library, step 4: one shelf for every item",
+    "prompt": "Make the library work with any kind of item.\n\n1. **New `item.py`:** an abstract class `Item(ABC)` whose `__init__(self, title, author)` stores both, with two abstract methods: `describe()` and `loan_days()`.\n2. **`book.py`:** make `Book` inherit from `Item` (`from item import Item`), call `super().__init__(title, author)` instead of setting them itself, and add `loan_days()` returning `14`.\n3. **`ebook.py`:** add `loan_days()` returning `7`.\n4. **New `library.py`:** `Library(name)` **has** a list of items (composition). Give it `add(item)`, `find(title)` (the item, or `None`) and `report()`, which returns the name, a colon, and one line per item:\n\n```text\nCampus Library:\n- Fluent Python by Luciano Ramalho (2 available), 14 days\n```\n\n`report()` calls `describe()` and `loan_days()` on each item without checking its class: that is polymorphism.\n\n**Replace `main.py`** with:\n\n```python\nfrom book import Book\nfrom ebook import EBook\nfrom library import Library\n\nlibrary = Library(\"Campus Library\")\nlibrary.add(Book(\"Fluent Python\", \"Luciano Ramalho\", 2))\nlibrary.add(Book.from_line(\"Automate the Boring Stuff;Al Sweigart;1\"))\nlibrary.add(EBook(\"Python Tricks\", \"Dan Bader\", 5))\n\nprint(library.report())\nprint(library.find(\"Python Tricks\").loan_days())\nprint(library.find(\"Dune\"))\n```\n\nIt should print:\n\n```text\nCampus Library:\n- Fluent Python by Luciano Ramalho (2 available), 14 days\n- Automate the Boring Stuff by Al Sweigart (1 available), 14 days\n- Python Tricks by Dan Bader (e-book, 5 MB), 7 days\n7\nNone\n```",
+    "learn": "An **abstract class** says what every child must be able to do, and cannot be created itself:\n\n```python\nfrom abc import ABC, abstractmethod\n\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self):\n        ...\n\n\nclass Square(Shape):\n    def __init__(self, side):\n        self.side = side\n\n    def area(self):\n        return self.side ** 2\n\n\nprint(Square(3).area())\n```\n\n`Shape()` raises `TypeError`, and so does a child that forgets `area`.",
+    "project": "campus-library",
+    "step": 4,
+    "tests": [
+      {
+        "id": "t1",
+        "name": "main.py prints the report",
+        "stdin": "",
+        "expected": {
+          "stdout": "Campus Library:\n- Fluent Python by Luciano Ramalho (2 available), 14 days\n- Automate the Boring Stuff by Al Sweigart (1 available), 14 days\n- Python Tricks by Dan Bader (e-book, 5 MB), 7 days\n7\nNone"
+        },
+        "compare": "trimmed"
+      },
+      {
+        "id": "t2",
+        "name": "Item is abstract",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from item import Item\nfrom book import Book\nfrom ebook import EBook\ntry:\n    Item(\"a\", \"b\")\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError('Item should be abstract: inherit from ABC and mark the methods @abstractmethod')\nclass OnlyDescribe(Item):\n    def describe(self):\n        return \"x\"\ntry:\n    OnlyDescribe(\"a\", \"b\")\nexcept TypeError:\n    pass\nelse:\n    raise AssertionError('loan_days should be abstract too')\nassert issubclass(Book, Item) and issubclass(EBook, Item)\nassert Book(\"a\", \"b\").loan_days() == 14\nassert EBook(\"a\", \"b\", 1).loan_days() == 7\nassert Book(\"T\", \"A\").title == \"T\""
+      },
+      {
+        "id": "t3",
+        "name": "Library holds and finds items",
+        "visible": false,
+        "stdin": "",
+        "expected": {
+          "exit_code": 0
+        },
+        "check": "from library import Library\nfrom book import Book\nlib = Library(\"Test\")\nassert lib.find(\"x\") is None\nb = Book(\"Emma\", \"Jane Austen\", 4)\nlib.add(b)\nassert lib.find(\"Emma\") is b, \"find should return the very same object\"\nassert lib.report() == \"Test:\\n- Emma by Jane Austen (4 available), 14 days\""
+      }
+    ],
+    "hints": [
+      "Abstract methods need only a body of `...`. Put `@abstractmethod` on the line above each `def`.",
+      "In `Book.__init__`, replace the two lines that set `title` and `author` with `super().__init__(title, author)`.",
+      "`report()`: start `lines = [f\"{self.name}:\"]`, append one f-string per item, then `return \"\\n\".join(lines)`."
+    ],
+    "files": {
+      "item.py": "from abc import ABC, abstractmethod\n\n\nclass Item(ABC):\n    def __init__(self, title, author):\n        pass   # store title and author\n\n    # two abstract methods: describe and loan_days\n",
+      "library.py": "class Library:\n    def __init__(self, name):\n        self.name = name\n        self._items = []\n\n    # add(item), find(title) and report()\n"
+    }
+  },
+  {
+    "id": "m4-predict-protocol",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Going further: Protocols",
+    "prompt": "A `Protocol` describes what an object must be able to do, without any inheritance. What does this program print? Write each line as it appears.",
+    "language": "python",
+    "code": "from typing import Protocol, runtime_checkable\n\n\n@runtime_checkable\nclass Speaker(Protocol):\n    def speak(self) -> str:\n        ...\n\n\nclass Dog:\n    def speak(self):\n        return \"Woof\"\n\n\nclass Rock:\n    pass\n\n\nprint(isinstance(Dog(), Speaker))\nprint(isinstance(Rock(), Speaker))\nprint(issubclass(Dog, Speaker))",
+    "expected_output": "True\nFalse\nTrue",
+    "hints": [
+      "`Dog` never mentions `Speaker`, but it has a `speak` method.",
+      "`@runtime_checkable` lets `isinstance` check for the methods."
+    ]
+  },
+  {
+    "id": "m4-check-poly",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Checkpoint: polymorphism",
+    "prompt": "Which sentence describes polymorphism?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The same method call does different things depending on the object's class",
+        "explanation": "Right: `shape.area()` runs a circle's or a square's version."
+      },
+      {
+        "id": "b",
+        "text": "A class with many attributes"
+      },
+      {
+        "id": "c",
+        "text": "A child class with several parents",
+        "explanation": "That is multiple inheritance."
+      },
+      {
+        "id": "d",
+        "text": "Hiding data behind properties",
+        "explanation": "That is encapsulation."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m4-check-abstract",
+    "type": "multiple-choice",
+    "version": 1,
+    "title": "Checkpoint: why abstract?",
+    "prompt": "What does marking `area` with `@abstractmethod` in `Shape(ABC)` achieve?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nobody can create a `Shape` or a child that forgot `area`; Python raises `TypeError` straight away",
+        "explanation": "Right: the mistake shows up when the object is created, not later."
+      },
+      {
+        "id": "b",
+        "text": "It makes `area` run faster"
+      },
+      {
+        "id": "c",
+        "text": "It makes `area` private"
+      },
+      {
+        "id": "d",
+        "text": "It writes `area` automatically for every child",
+        "explanation": "Each child must write its own."
+      }
+    ],
+    "correct_option": "a"
+  },
+  {
+    "id": "m4-check-delegate",
+    "type": "predict-output",
+    "version": 1,
+    "title": "Checkpoint: delegation",
+    "prompt": "What does this program print? Write each line as it appears.",
+    "language": "python",
+    "code": "class Printer:\n    def __init__(self):\n        self.pages = 0\n\n    def print_page(self, text):\n        self.pages += 1\n        return f\"[{text}]\"\n\n\nclass Office:\n    def __init__(self):\n        self.printer = Printer()\n\n    def print_report(self, lines):\n        return [self.printer.print_page(line) for line in lines]\n\n\noffice = Office()\nprint(office.print_report([\"a\", \"b\"]))\nprint(office.printer.pages)",
+    "expected_output": "['[a]', '[b]']\n2",
+    "hints": [
+      "`Office` passes each line on to its own `Printer`, which counts the pages."
+    ]
+  }
+]

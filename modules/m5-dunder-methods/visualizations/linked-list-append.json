@@ -1,0 +1,125 @@
+{
+  "description": "Appending 1, 2 and 3 to a linked list. The first node becomes the head. Each later append walks from the head along the next links to the last node and attaches the new node there. Looping with __iter__ then follows the same links: 1, 2, 3.",
+  "structures": [
+    {
+      "id": "lst",
+      "kind": "linked-list",
+      "label": "LinkedList"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "An empty list: head is None. repr gives \"empty\".",
+      "state": {
+        "lst": {
+          "kind": "linked-list",
+          "nodes": [],
+          "head": null
+        }
+      }
+    },
+    {
+      "caption": "append(1): there is no head, so the new node becomes the head.",
+      "state": {
+        "lst": {
+          "kind": "linked-list",
+          "nodes": [
+            {
+              "id": "n0",
+              "value": 1,
+              "next": null
+            }
+          ],
+          "head": "n0"
+        }
+      },
+      "highlight": [
+        "lst/n0"
+      ]
+    },
+    {
+      "caption": "append(2): walk from the head to the last node (1), and point its next at the new node.",
+      "state": {
+        "lst": {
+          "kind": "linked-list",
+          "nodes": [
+            {
+              "id": "n0",
+              "value": 1,
+              "next": "n1"
+            },
+            {
+              "id": "n1",
+              "value": 2,
+              "next": null
+            }
+          ],
+          "head": "n0"
+        }
+      },
+      "highlight": [
+        "lst/n1"
+      ]
+    },
+    {
+      "caption": "append(3): walk 1 → 2, then attach 3 to node 2.",
+      "state": {
+        "lst": {
+          "kind": "linked-list",
+          "nodes": [
+            {
+              "id": "n0",
+              "value": 1,
+              "next": "n1"
+            },
+            {
+              "id": "n1",
+              "value": 2,
+              "next": "n2"
+            },
+            {
+              "id": "n2",
+              "value": 3,
+              "next": null
+            }
+          ],
+          "head": "n0"
+        }
+      },
+      "highlight": [
+        "lst/n2"
+      ]
+    },
+    {
+      "caption": "for v in lst: __iter__ starts at the head and yields each value, following next: 1 -> 2 -> 3.",
+      "state": {
+        "lst": {
+          "kind": "linked-list",
+          "nodes": [
+            {
+              "id": "n0",
+              "value": 1,
+              "next": "n1"
+            },
+            {
+              "id": "n1",
+              "value": 2,
+              "next": "n2"
+            },
+            {
+              "id": "n2",
+              "value": 3,
+              "next": null
+            }
+          ],
+          "head": "n0"
+        }
+      },
+      "highlight": [
+        "lst/n0",
+        "lst/n1",
+        "lst/n2"
+      ]
+    }
+  ]
+}

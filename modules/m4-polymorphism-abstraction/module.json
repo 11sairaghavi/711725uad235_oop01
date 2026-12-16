@@ -1,0 +1,88 @@
+{
+  "id": "m4-polymorphism-abstraction",
+  "title": "Polymorphism, abstraction and composition",
+  "description": "One call, many behaviours: polymorphism through overriding and through duck typing, abstract base classes that every child must complete, composition (has-a) and delegation, when to prefer composition over inheritance, and Protocols.",
+  "order": 4,
+  "estimated_minutes": 70,
+  "xp_reward": 100,
+  "difficulty": "intermediate",
+  "learning_objectives": [
+    "Write code that calls the same method on objects of different classes",
+    "Explain duck typing: what matters is what an object can do, not its class",
+    "Write an abstract base class with abstractmethod, and explain why it cannot be created",
+    "Build an object from other objects (composition) and delegate work to them",
+    "Choose between inheritance and composition"
+  ],
+  "skills": [
+    "polymorphism",
+    "abstraction-composition"
+  ],
+  "prerequisites": [
+    "m3-inheritance"
+  ],
+  "levels": [
+    {
+      "activity": "m4-predict-poly",
+      "learn": "learn/01-polymorphism.md",
+      "story": {
+        "title": "One shelf, many kinds of item",
+        "scenario": "The library now has books, e-books and soon audiobooks. Ms. Lakshmi's report should list everything without a long chain of if-statements checking what each item is.",
+        "context": "Polymorphism: one call, and each object answers in its own way.",
+        "task": "Predict what one loop does with three different shapes."
+      }
+    },
+    {
+      "activity": "m4-duck",
+      "learn": "learn/02-duck-typing.md"
+    },
+    {
+      "activity": "m4-predict-duck"
+    },
+    {
+      "activity": "m4-fill-abc",
+      "learn": "learn/03-abstract-classes.md"
+    },
+    {
+      "activity": "m4-predict-abstract"
+    },
+    {
+      "activity": "m4-shapes"
+    },
+    {
+      "activity": "m4-fix-abstract"
+    },
+    {
+      "activity": "m4-match-isa-hasa",
+      "learn": "learn/04-composition.md"
+    },
+    {
+      "activity": "m4-car"
+    },
+    {
+      "activity": "m4-composition-wins",
+      "learn": "learn/05-composition-or-inheritance.md"
+    },
+    {
+      "activity": "m4-library-step4",
+      "story": {
+        "title": "Campus Library: one shelf",
+        "scenario": "Books and e-books should sit on one shelf, the Library, which reports on every item without asking what kind it is. And nobody should be able to create a vague 'item' that is neither.",
+        "task": "Add the abstract Item and the Library."
+      }
+    },
+    {
+      "activity": "m4-predict-protocol",
+      "learn": "learn/06-going-further-protocols.md"
+    }
+  ],
+  "lesson_file": "lesson.md",
+  "activities_file": "activities.json",
+  "assessment_file": "assessment.json",
+  "completion": {
+    "minimum_assessment_score": 60,
+    "required_activities": [
+      "m4-shapes",
+      "m4-car"
+    ]
+  }
+}
